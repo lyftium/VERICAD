@@ -1,0 +1,13 @@
+path: /private/var/folders/y_/8t237nr977d91nwcfyl_lt900000gn/T/tmp9nyjknb_/compiled/yolo
+train: images/train
+val: images/val
+nc: 8
+names:
+  0: title_block
+  1: revision_block
+  2: bom_table
+  3: balloon
+  4: dimension
+  5: gdt_fcf
+  6: note_block
+  7: hole_callout

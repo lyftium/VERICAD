@@ -1,0 +1,1716 @@
+{
+  "schema": "vericad.training_sample.v1",
+  "sample_id": "nasa-gsfc-x673-p092_p1_537fa2b66f",
+  "created_utc": "2026-12-14T23:01:45Z",
+  "anonymized": false,
+  "document_sha256": "be9b89feaf63454e5c93e497d4db0897b420f926438751405d3e4f519c5a70d1",
+  "drawing_number": "nasa-gsfc-x673-p092",
+  "profile": "aerospace",
+  "page": 1,
+  "page_count": 1,
+  "title_block": {
+    "drawing_number": "nasa-gsfc-x673-p092",
+    "revision": "001",
+    "sheet": "1/1",
+    "author": "",
+    "sheet_size": "",
+    "scale": "",
+    "atp_number": "",
+    "next_assy": "",
+    "program": "",
+    "cad_system": "",
+    "drawing_title": "",
+    "separate_parts_list": false,
+    "signoffs": {}
+  },
+  "bom_ground_truth": {
+    "n_items": 14,
+    "n_balloons": 19,
+    "n_orphans": 0,
+    "n_unballooned": 0,
+    "items": [
+      {
+        "item": "1",
+        "part_number": "GD1416678",
+        "qty": 1,
+        "description": "BASE, MOUNT C"
+      },
+      {
+        "item": "2",
+        "part_number": "GC1416680",
+        "qty": 2,
+        "description": "SEAT, MOUNT C"
+      },
+      {
+        "item": "3",
+        "part_number": "GC1416640",
+        "qty": 3,
+        "description": "BEARING"
+      },
+      {
+        "item": "4",
+        "part_number": "GC1416681",
+        "qty": 2,
+        "description": "SHAFT, BEARING"
+      },
+      {
+        "item": "5",
+        "part_number": "GD1416679",
+        "qty": 1,
+        "description": "STEM, MOUNT C"
+      },
+      {
+        "item": "6",
+        "part_number": "GC1416638",
+        "qty": 1,
+        "description": "SEAT, LOWER"
+      },
+      {
+        "item": "7",
+        "part_number": "GC1416637",
+        "qty": 1,
+        "description": "SEAT, UPPER"
+      },
+      {
+        "item": "8",
+        "part_number": "GC1416636",
+        "qty": 1,
+        "description": "SLEEVE"
+      },
+      {
+        "item": "9",
+        "part_number": "GC1416635-1",
+        "qty": 1,
+        "description": "SPACER"
+      },
+      {
+        "item": "10",
+        "part_number": "GC1416639-1",
+        "qty": 1,
+        "description": "SHIM"
+      },
+      {
+        "item": "11",
+        "part_number": "MS35308-314",
+        "qty": 2,
+        "description": "SCREW, CAP, HEXAGON HD"
+      },
+      {
+        "item": "12",
+        "part_number": "MS20500-1018",
+        "qty": 1,
+        "description": "NUT, 5/8-18 UNF-3B"
+      },
+      {
+        "item": "13",
+        "part_number": "MS20500-1214",
+        "qty": 4,
+        "description": "NUT, 3/4-16 UNF-3B"
+      },
+      {
+        "item": "14",
+        "part_number": "MS20500-428",
+        "qty": 4,
+        "description": "NUT, 1/4-2B UNF-3B"
+      }
+    ]
+  },
+  "yolo_detections": [
+    {
+      "rule_id": "MDR-DIM-THREAD",
+      "family": "cote",
+      "class_id": 4,
+      "status": "À confirmer",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.55305,
+        0.3291,
+        0.4183,
+        0.0074
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "MDR-DIM-HOLE",
+      "family": "cote",
+      "class_id": 4,
+      "status": "À confirmer",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.57055,
+        0.6622,
+        0.4941,
+        0.014
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "MDR-DIM-RADIUS",
+      "family": "cote",
+      "class_id": 4,
+      "status": "À confirmer",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.578,
+        0.46825,
+        0.151,
+        0.0057
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "MDR-CONF",
+      "family": "cote",
+      "class_id": 4,
+      "status": "À confirmer",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.5304,
+        0.4498,
+        0.6528,
+        0.0114
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-14",
+      "family": "cote",
+      "class_id": 4,
+      "status": "À vérifier",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.2304,
+        0.6272,
+        0.06,
+        0.035
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-218",
+      "family": "cote",
+      "class_id": 4,
+      "status": "À vérifier",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.37005,
+        0.96325,
+        0.0809,
+        0.0335
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-223",
+      "family": "cote",
+      "class_id": 4,
+      "status": "À vérifier",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.8969,
+        0.4224,
+        0.06,
+        0.263
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-263",
+      "family": "cote",
+      "class_id": 4,
+      "status": "À vérifier",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.1188,
+        0.3067,
+        0.076,
+        0.051
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-269",
+      "family": "cote",
+      "class_id": 4,
+      "status": "À vérifier",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.36,
+        0.26,
+        0.12
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-99",
+      "family": "cote",
+      "class_id": 4,
+      "status": "À vérifier",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.405,
+        0.26,
+        0.12
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "B-DWG-13",
+      "family": "cote",
+      "class_id": 4,
+      "status": "À vérifier",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.45,
+        0.26,
+        0.12
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "B-DWG-17",
+      "family": "cote",
+      "class_id": 4,
+      "status": "À vérifier",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.495,
+        0.26,
+        0.12
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-229",
+      "family": "cote",
+      "class_id": 4,
+      "status": "Preuve insuffisante",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.54,
+        0.26,
+        0.12
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-230",
+      "family": "cote",
+      "class_id": 4,
+      "status": "Preuve insuffisante",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.585,
+        0.26,
+        0.12
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "Y145-ABSENT",
+      "family": "cote",
+      "class_id": 4,
+      "status": "Preuve insuffisante",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-124",
+      "family": "nomenclature",
+      "class_id": 2,
+      "status": "À vérifier",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.3179,
+        0.1774,
+        0.1884,
+        0.266
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-19",
+      "family": "nomenclature",
+      "class_id": 2,
+      "status": "À vérifier",
+      "label_quality": "TP",
+      "xywh_center": [
+        0.29885,
+        0.3685,
+        0.1889,
+        0.1432
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-240",
+      "family": "nomenclature",
+      "class_id": 2,
+      "status": "À vérifier",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.73,
+        0.77,
+        0.34,
+        0.14
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-274",
+      "family": "nomenclature",
+      "class_id": 2,
+      "status": "À vérifier",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.76,
+        0.815,
+        0.34,
+        0.14
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "BOM-ROW-01",
+      "family": "nomenclature",
+      "class_id": 2,
+      "status": "À vérifier",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.3179,
+        0.1774,
+        0.1884,
+        0.266
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "BOM-ROW-01",
+      "family": "nomenclature",
+      "class_id": 2,
+      "status": "À vérifier",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.29885,
+        0.3685,
+        0.1889,
+        0.1432
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "BOM-ROW-01",
+      "family": "nomenclature",
+      "class_id": 2,
+      "status": "À vérifier",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.73,
+        0.93,
+        0.34,
+        0.1
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "BOM-ROW-01",
+      "family": "nomenclature",
+      "class_id": 2,
+      "status": "À vérifier",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.76,
+        0.9525,
+        0.34,
+        0.055
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "BOM-ROW-01",
+      "family": "nomenclature",
+      "class_id": 2,
+      "status": "À vérifier",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.73,
+        0.97,
+        0.34,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "BOM-ROW-01",
+      "family": "nomenclature",
+      "class_id": 2,
+      "status": "À vérifier",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.76,
+        0.97,
+        0.34,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "BOM-ROW-01",
+      "family": "nomenclature",
+      "class_id": 2,
+      "status": "À vérifier",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.73,
+        0.97,
+        0.34,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "BOM-ROW-01",
+      "family": "nomenclature",
+      "class_id": 2,
+      "status": "À vérifier",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.76,
+        0.97,
+        0.34,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "BOM-ROW-01",
+      "family": "nomenclature",
+      "class_id": 2,
+      "status": "À vérifier",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.73,
+        0.97,
+        0.34,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "BOM-ROW-01",
+      "family": "nomenclature",
+      "class_id": 2,
+      "status": "À vérifier",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.76,
+        0.97,
+        0.34,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-247",
+      "family": "nomenclature",
+      "class_id": 2,
+      "status": "Preuve insuffisante",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.73,
+        0.86,
+        0.34,
+        0.14
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-248",
+      "family": "nomenclature",
+      "class_id": 2,
+      "status": "Preuve insuffisante",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.76,
+        0.905,
+        0.34,
+        0.14
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "missing_title_block_drawing_number",
+      "family": "nomenclature",
+      "class_id": 2,
+      "status": "Preuve insuffisante",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.302,
+        0.13285,
+        0.2412,
+        0.2657
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "missing_title_block_rev",
+      "family": "nomenclature",
+      "class_id": 2,
+      "status": "Preuve insuffisante",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.4078,
+        0.16455,
+        0.1314,
+        0.2461
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "single_sheet_only",
+      "family": "nomenclature",
+      "class_id": 2,
+      "status": "Preuve insuffisante",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.73,
+        0.97,
+        0.34,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-44",
+      "family": "cartouche",
+      "class_id": 0,
+      "status": "Preuve insuffisante",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.4078,
+        0.16455,
+        0.1314,
+        0.2461
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "B-DWG-10",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Preuve insuffisante",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.4447,
+        0.2652,
+        0.06,
+        0.035
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "B-DWG-16",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Preuve insuffisante",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.33,
+        0.45,
+        0.22,
+        0.1
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "B-DWG-18",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Preuve insuffisante",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.36,
+        0.495,
+        0.22,
+        0.1
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "B-DWG-2",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Preuve insuffisante",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.33,
+        0.54,
+        0.22,
+        0.1
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "B-DWG-22",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Preuve insuffisante",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.36,
+        0.585,
+        0.22,
+        0.1
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "B-DWG-29",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Preuve insuffisante",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.33,
+        0.63,
+        0.22,
+        0.1
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "B-DWG-3",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Preuve insuffisante",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.36,
+        0.675,
+        0.22,
+        0.1
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-103",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.63,
+        0.26,
+        0.12
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-11",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.675,
+        0.26,
+        0.12
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-114",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.72,
+        0.26,
+        0.12
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-115",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.765,
+        0.26,
+        0.12
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-13",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.81,
+        0.26,
+        0.12
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-132",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.855,
+        0.26,
+        0.12
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-133",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.9,
+        0.26,
+        0.12
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-136",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.9325,
+        0.26,
+        0.095
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-137",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.955,
+        0.26,
+        0.05
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-138",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-142",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-144",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-15",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-17",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-188",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-198",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-21",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-211",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-213",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-220",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-221",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-241",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-245",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-246",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-249",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-25",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-250",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-252",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-258",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-26",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-27",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-270",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-273",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-29",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-292",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-33",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-34",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-35",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-36",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-368",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-37",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-375",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-38",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-41",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-42",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-43",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-45",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-46",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-47",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-48",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-52",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-71",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-89",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-91",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.28,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    },
+    {
+      "rule_id": "A-CL-96",
+      "family": "autre",
+      "class_id": 6,
+      "status": "Revue manuelle",
+      "label_quality": "UNVERIFIED",
+      "xywh_center": [
+        0.25,
+        0.97,
+        0.26,
+        0.02
+      ],
+      "observed_text": ""
+    }
+  ],
+  "yolo_txt_labels": [
+    "4 0.55305 0.3291 0.4183 0.0074",
+    "4 0.57055 0.6622 0.4941 0.014",
+    "4 0.578 0.46825 0.151 0.0057",
+    "4 0.5304 0.4498 0.6528 0.0114",
+    "4 0.2304 0.6272 0.06 0.035",
+    "4 0.37005 0.96325 0.0809 0.0335",
+    "4 0.8969 0.4224 0.06 0.263",
+    "4 0.1188 0.3067 0.076 0.051",
+    "4 0.25 0.36 0.26 0.12",
+    "4 0.28 0.405 0.26 0.12",
+    "4 0.25 0.45 0.26 0.12",
+    "4 0.28 0.495 0.26 0.12",
+    "4 0.25 0.54 0.26 0.12",
+    "4 0.28 0.585 0.26 0.12",
+    "4 0.25 0.97 0.26 0.02",
+    "2 0.3179 0.1774 0.1884 0.266",
+    "2 0.29885 0.3685 0.1889 0.1432",
+    "2 0.73 0.77 0.34 0.14",
+    "2 0.76 0.815 0.34 0.14",
+    "2 0.3179 0.1774 0.1884 0.266",
+    "2 0.29885 0.3685 0.1889 0.1432",
+    "2 0.73 0.93 0.34 0.1",
+    "2 0.76 0.9525 0.34 0.055",
+    "2 0.73 0.97 0.34 0.02",
+    "2 0.76 0.97 0.34 0.02",
+    "2 0.73 0.97 0.34 0.02",
+    "2 0.76 0.97 0.34 0.02",
+    "2 0.73 0.97 0.34 0.02",
+    "2 0.76 0.97 0.34 0.02",
+    "2 0.73 0.86 0.34 0.14",
+    "2 0.76 0.905 0.34 0.14",
+    "2 0.302 0.13285 0.2412 0.2657",
+    "2 0.4078 0.16455 0.1314 0.2461",
+    "2 0.73 0.97 0.34 0.02",
+    "0 0.4078 0.16455 0.1314 0.2461",
+    "6 0.4447 0.2652 0.06 0.035",
+    "6 0.33 0.45 0.22 0.1",
+    "6 0.36 0.495 0.22 0.1",
+    "6 0.33 0.54 0.22 0.1",
+    "6 0.36 0.585 0.22 0.1",
+    "6 0.33 0.63 0.22 0.1",
+    "6 0.36 0.675 0.22 0.1",
+    "6 0.25 0.63 0.26 0.12",
+    "6 0.28 0.675 0.26 0.12",
+    "6 0.25 0.72 0.26 0.12",
+    "6 0.28 0.765 0.26 0.12",
+    "6 0.25 0.81 0.26 0.12",
+    "6 0.28 0.855 0.26 0.12",
+    "6 0.25 0.9 0.26 0.12",
+    "6 0.28 0.9325 0.26 0.095",
+    "6 0.25 0.955 0.26 0.05",
+    "6 0.28 0.97 0.26 0.02",
+    "6 0.25 0.97 0.26 0.02",
+    "6 0.28 0.97 0.26 0.02",
+    "6 0.25 0.97 0.26 0.02",
+    "6 0.28 0.97 0.26 0.02",
+    "6 0.25 0.97 0.26 0.02",
+    "6 0.28 0.97 0.26 0.02",
+    "6 0.25 0.97 0.26 0.02",
+    "6 0.28 0.97 0.26 0.02",
+    "6 0.25 0.97 0.26 0.02",
+    "6 0.28 0.97 0.26 0.02",
+    "6 0.25 0.97 0.26 0.02",
+    "6 0.28 0.97 0.26 0.02",
+    "6 0.25 0.97 0.26 0.02",
+    "6 0.28 0.97 0.26 0.02",
+    "6 0.25 0.97 0.26 0.02",
+    "6 0.28 0.97 0.26 0.02",
+    "6 0.25 0.97 0.26 0.02",
+    "6 0.28 0.97 0.26 0.02",
+    "6 0.25 0.97 0.26 0.02",
+    "6 0.28 0.97 0.26 0.02",
+    "6 0.25 0.97 0.26 0.02",
+    "6 0.28 0.97 0.26 0.02",
+    "6 0.25 0.97 0.26 0.02",
+    "6 0.28 0.97 0.26 0.02",
+    "6 0.25 0.97 0.26 0.02",
+    "6 0.28 0.97 0.26 0.02",
+    "6 0.25 0.97 0.26 0.02",
+    "6 0.28 0.97 0.26 0.02",
+    "6 0.25 0.97 0.26 0.02",
+    "6 0.28 0.97 0.26 0.02",
+    "6 0.25 0.97 0.26 0.02",
+    "6 0.28 0.97 0.26 0.02",
+    "6 0.25 0.97 0.26 0.02",
+    "6 0.28 0.97 0.26 0.02",
+    "6 0.25 0.97 0.26 0.02",
+    "6 0.28 0.97 0.26 0.02",
+    "6 0.25 0.97 0.26 0.02",
+    "6 0.28 0.97 0.26 0.02",
+    "6 0.25 0.97 0.26 0.02",
+    "6 0.28 0.97 0.26 0.02",
+    "6 0.25 0.97 0.26 0.02",
+    "6 0.28 0.97 0.26 0.02",
+    "6 0.25 0.97 0.26 0.02",
+    "6 0.28 0.97 0.26 0.02",
+    "6 0.25 0.97 0.26 0.02"
+  ],
+  "hard_negatives": [],
+  "sft_instruction_pairs": [
+    {
+      "prompt": "Extract normalized title block fields (drawing_number, revision, sheet, next_assy, atp_number, separate_parts_list) as JSON.",
+      "completion": "{\"drawing_number\": \"nasa-gsfc-x673-p092\", \"revision\": \"001\", \"sheet\": \"1/1\", \"next_assy\": \"\", \"atp_number\": \"\", \"separate_parts_list\": false}",
+      "source_rule_id": "TB-04",
+      "human_verified": false
+    },
+    {
+      "prompt": "Engineer drawing check feedback for rule A-CL-19 (Repères et nomenclature): provide review observation.",
+      "completion": "Verified balloon & BOM line match on NASA Rev block.",
+      "source_rule_id": "A-CL-19",
+      "human_verified": true
+    }
+  ],
+  "ocr_and_feedback": {
+    "remarks": [
+      {
+        "review_id": "A-CL-19",
+        "text": "Verified balloon & BOM line match on NASA Rev block."
+      }
+    ],
+    "corrected_cards": [],
+    "hole_callouts": [],
+    "dual_dimensions_count": 0,
+    "dimensions": [],
+    "three_decimal_dims": [],
+    "views": [],
+    "scales": [],
+    "weight_note": "",
+    "export_classification": [],
+    "marking_notes": [],
+    "finish_notes": [],
+    "material_notes": [
+      "Goddard Space Flight Center"
+    ],
+    "rivet_notes": [],
+    "open_note_tokens": [],
+    "specs": [],
+    "revision_entries": [],
+    "general_tolerances": [],
+    "dfm_findings": []
+  },
+  "rule_gap_telemetry": {
+    "counts": {
+      "a_verifier": 33,
+      "preuve_insuffisante": 9,
+      "manuel": 550,
+      "non_applicable": 28,
+      "conforme": 0
+    },
+    "insufficient_proof_rules": [
+      "A-CL-44",
+      "A-CL-229",
+      "A-CL-230",
+      "Y145-ABSENT",
+      "A-CL-247",
+      "A-CL-248",
+      "missing_title_block_drawing_number",
+      "missing_title_block_rev",
+      "single_sheet_only"
+    ],
+    "manual_review_rules": [
+      "A-CL-41",
+      "A-CL-42",
+      "A-CL-43",
+      "A-CL-45",
+      "A-CL-46",
+      "B-DWG-10",
+      "B-DWG-16",
+      "B-DWG-18",
+      "A-CL-103",
+      "A-CL-11",
+      "A-CL-114",
+      "A-CL-115",
+      "A-CL-13",
+      "A-CL-132",
+      "A-CL-133",
+      "A-CL-136",
+      "A-CL-137",
+      "A-CL-138",
+      "A-CL-142",
+      "A-CL-144",
+      "A-CL-15",
+      "A-CL-17",
+      "A-CL-188",
+      "A-CL-198",
+      "A-CL-21",
+      "A-CL-211",
+      "A-CL-213",
+      "A-CL-220",
+      "A-CL-221",
+      "A-CL-241",
+      "A-CL-245",
+      "A-CL-246",
+      "A-CL-249",
+      "A-CL-25",
+      "A-CL-250",
+      "A-CL-252",
+      "A-CL-258",
+      "A-CL-26",
+      "A-CL-27",
+      "A-CL-270"
+    ]
+  },
+  "engineer_telemetry": {
+    "session_duration_s": 147.7,
+    "lang": "en",
+    "n_auto_checked": 0,
+    "n_verif_checked": 0,
+    "checked_rule_ids": []
+  },
+  "catia_3d_telemetry": {
+    "cad3d_summary": {
+      "items_2d": 14,
+      "items_3d": 1,
+      "matched_pn": 0,
+      "mismatches": 15,
+      "pmi_total": 77
+    },
+    "cad_evidence": null
+  },
+  "stats": {
+    "n_tp": 1,
+    "n_fp": 0,
+    "n_unverified": 96,
+    "n_yolo_labels": 97,
+    "n_sft_pairs": 2,
+    "n_remarks": 1,
+    "n_corrected": 0,
+    "n_auto_checked": 0,
+    "n_verif_checked": 0,
+    "n_bom_items": 14,
+    "n_balloons": 19,
+    "n_views": 0,
+    "n_notes": 1,
+    "n_rule_gaps": 49,
+    "n_dfm_findings": 0
+  }
+}
