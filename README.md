@@ -5,6 +5,7 @@
 > **Built for AI Engineer (CAD / Computer Vision / Industrial ML) roles** by **Pierre Hegelen** (Paris, France · FR / EN · Liora × Mines Paris – PSL).  
 > [Portfolio](https://lyftium.github.io) · [GitHub Profile](https://github.com/lyftium) · [Kaggle GPU Notebooks](https://www.kaggle.com/lyftium)
 
+[![CI](https://github.com/lyftium/VERICAD/actions/workflows/ci.yml/badge.svg)](https://github.com/lyftium/VERICAD/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Computer Vision](https://img.shields.io/badge/Vision-YOLO%20v27%20%7C%20PyMuPDF%20%7C%20OCR-0F766E)](docs/CAD_AI_ARCHITECTURE.md)
 [![3D CAD & MBD](https://img.shields.io/badge/3D%20CAD-STEP%20AP242%20%7C%20SolidCraft%20MCP-059669)](docs/screenshots/04-engineering-3d-suite.png)
@@ -79,6 +80,32 @@ Inspect real outputs generated directly by VERICAD's compiler from the public **
 | **YOLO Dataset Config** | Compiled 8-class Ultralytics taxonomy (`title_block` .. `hole_callout`) | [`examples/compiled_yolo_data.yaml`](examples/compiled_yolo_data.yaml) |
 | **ChatML SFT Pairs** | Compiled `system` / `user` / `assistant` JSONL with `human_verified` provenance | [`examples/compiled_sft_chatml_sample.jsonl`](examples/compiled_sft_chatml_sample.jsonl) |
 | **Rule-Gap Roadmap** | Compiler-generated accuracy & automation priority report | [`examples/sample_rule_gap_roadmap.md`](examples/sample_rule_gap_roadmap.md) |
+| **Open-Source Compiler** | Leak-free SHA-256 YOLO + ChatML SFT compiler & CLI (`vericad-compile`) | [`src/vericad_active_learning/`](src/vericad_active_learning/) |
+
+### Run the Open-Source Active-Learning Compiler
+
+```bash
+git clone https://github.com/lyftium/VERICAD.git
+cd VERICAD
+pip install -e .
+
+# Compile the public NASA GSFC-X-673 review record into YOLO + ChatML SFT splits + roadmap
+vericad-compile \
+  --input examples/nasa_gsfc_active_learning_sample.json \
+  --out /tmp/vericad_pack \
+  --val-ratio 0.2
+
+# Optional SHA-256 redaction (anonymizes P/Ns & omits raw PNG sheets)
+vericad-compile \
+  --input examples/nasa_gsfc_active_learning_sample.json \
+  --out /tmp/vericad_pack_anon \
+  --anonymize
+```
+
+Key guarantees tested in [GitHub Actions CI](.github/workflows/ci.yml) (`tests/test_compiler.py`):
+- Multi-sheet drawings sharing `document_sha256` never leak across `train` / `val` splits.
+- Checker `✕ Wrong zone` (`FP`) rejections are stripped from positive YOLO `.txt` labels and exported into `hard_negatives.jsonl`.
+- Pure Python 3.10+ standard library — zero heavyweight runtime dependencies required to run the compiler.
 
 ---
 

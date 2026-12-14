@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vericad-active-learning"
+version = "0.1.0"
+description = "Leak-free YOLO + ChatML SFT active-learning dataset compiler for 2D CAD engineering drawings."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Pierre Hegelen"}]
+keywords = ["cad", "computer-vision", "yolo", "active-learning", "llm-finetuning", "asme"]
+
+[project.scripts]
+vericad-compile = "vericad_active_learning.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
