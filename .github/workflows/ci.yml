@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-smoke:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package and pytest
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e . pytest
+
+      - name: Run active-learning compiler tests
+        run: pytest -v
+
+      - name: Smoke-test CLI on public NASA GSFC sample
+        run: |
+          TMP_OUT="$(mktemp -d)"
+          vericad-compile --input examples/nasa_gsfc_active_learning_sample.json --out "$TMP_OUT" --val-ratio 0.0
+          test -f "$TMP_OUT/yolo/data.yaml"
+          test -f "$TMP_OUT/sft/train.jsonl"
+          test -f "$TMP_OUT/rule_gap_roadmap.md"
+          rm -rf "$TMP_OUT"
