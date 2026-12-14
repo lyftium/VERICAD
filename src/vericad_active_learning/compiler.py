@@ -261,16 +261,22 @@ def compile_active_learning_pack(
         for pair in rec.get("sft_instruction_pairs") or []:
             if not isinstance(pair, Mapping):
                 continue
+            prompt = str(pair.get("prompt") or "")
             completion = str(pair.get("completion") or "")
-            if anonymize and raw_dn and raw_dn in completion:
-                completion = completion.replace(raw_dn, out_dn)
+            if anonymize:
+                if raw_dn:
+                    prompt = prompt.replace(raw_dn, out_dn)
+                    completion = completion.replace(raw_dn, out_dn)
+                if raw_sid and raw_sid != out_sid:
+                    prompt = prompt.replace(raw_sid, out_sid)
+                    completion = completion.replace(raw_sid, out_sid)
             chat_row = {
                 "messages": [
                     {
                         "role": "system",
                         "content": "You are VERICAD, a mechanical & aerospace drawing verification assistant.",
                     },
-                    {"role": "user", "content": str(pair.get("prompt") or "")},
+                    {"role": "user", "content": prompt},
                     {"role": "assistant", "content": completion},
                 ],
                 "metadata": {
