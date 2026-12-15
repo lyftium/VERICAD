@@ -2,7 +2,7 @@
 
 **Neuro-symbolic CAD AI system combining `Ultralytics YOLO` symbol detection, `PyMuPDF` vector geometry, `STEP AP242` / `SolidCraft` 3D B-Rep inspection, deterministic `ASME Y14.5 / AS9102` rules, and a closed-loop YOLO + ChatML SFT active-learning compiler.**
 
-> **Built for AI Engineer (CAD / Computer Vision / Industrial ML) roles** by **Pierre Hegelen** (Paris, France · FR / EN · Liora × Mines Paris – PSL).  
+> **Built for Applied AI Engineer (CAD / Computer Vision / Industrial ML) & Data Scientist roles** by **`lyftium`** (Paris · FR / EN · Liora × Mines Paris – PSL).
 > [Portfolio](https://lyftium.github.io) · [GitHub Profile](https://github.com/lyftium) · [Kaggle GPU Notebooks](https://www.kaggle.com/lyftium)
 
 [![CI](https://github.com/lyftium/VERICAD/actions/workflows/ci.yml/badge.svg)](https://github.com/lyftium/VERICAD/actions/workflows/ci.yml)
@@ -130,6 +130,6 @@ Key guarantees tested in [GitHub Actions CI](.github/workflows/ci.yml) (`tests/t
 
 ## Contact
 
-**Pierre Hegelen** · Applied AI / Computer Vision / Data Scientist for CAD & Manufacturing  
+**`lyftium`** · Applied AI Engineer · Computer Vision · Data Scientist (CAD & Manufacturing)  
 Paris, France · FR / EN · Open to CDI / Freelance roles  
 [Portfolio](https://lyftium.github.io) · [GitHub](https://github.com/lyftium) · [Kaggle](https://www.kaggle.com/lyftium)

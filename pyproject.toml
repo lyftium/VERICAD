@@ -9,7 +9,7 @@ description = "Leak-free YOLO + ChatML SFT active-learning dataset compiler for 
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
-authors = [{name = "Pierre Hegelen"}]
+authors = [{name = "lyftium"}]
 keywords = ["cad", "computer-vision", "yolo", "active-learning", "llm-finetuning", "asme"]
 
 [project.scripts]
