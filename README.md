@@ -1,34 +1,29 @@
-# VERICAD — AI Engineer & Computer Vision Workbench for CAD Drawings & 3D Assemblies
+# VERICAD
 
-**Neuro-symbolic CAD AI system combining `Ultralytics YOLO` symbol detection, `PyMuPDF` vector geometry, `STEP AP242` / `SolidCraft` 3D B-Rep inspection, deterministic `ASME Y14.5 / AS9102` rules, and a closed-loop YOLO + ChatML SFT active-learning compiler.**
-
-> **Built for Applied AI Engineer (CAD / Computer Vision / Industrial ML) & Data Scientist roles** by **`lyftium`** (Paris · FR / EN · Liora × Mines Paris – PSL).
-> [Portfolio](https://lyftium.github.io) · [GitHub Profile](https://github.com/lyftium) · [Kaggle GPU Notebooks](https://www.kaggle.com/lyftium)
+**Author:** `lyftium` (Paris, France · FR / EN · Liora × Mines Paris – PSL)  
+**Subjects:** Computer Vision (`cs.CV`) · CAD / Metrology · Software Engineering (`cs.SE`)  
+**Links:** [GitHub Profile](https://github.com/lyftium) · [Portfolio](https://lyftium.github.io) · [Case Study](https://lyftium.github.io/vericad.html) · [Kaggle](https://www.kaggle.com/lyftium)
 
 [![CI](https://github.com/lyftium/VERICAD/actions/workflows/ci.yml/badge.svg)](https://github.com/lyftium/VERICAD/actions/workflows/ci.yml)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Computer Vision](https://img.shields.io/badge/Vision-YOLO%20v27%20%7C%20PyMuPDF%20%7C%20OCR-0F766E)](docs/CAD_AI_ARCHITECTURE.md)
-[![3D CAD & MBD](https://img.shields.io/badge/3D%20CAD-STEP%20AP242%20%7C%20SolidCraft%20MCP-059669)](docs/screenshots/04-engineering-3d-suite.png)
-[![Active Learning](https://img.shields.io/badge/Active%20Learning-YOLO%20%2B%20ChatML%20SFT-1D4ED8)](examples/)
-[![Standards](https://img.shields.io/badge/Metrology-ASME%20Y14.5%20%7C%20AS9102%20FAIR-1E293B)](docs/screenshots/05-export-active-learning.png)
-[![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B.svg)](LICENSE)
+
+**Abstract.** VERICAD is a neuro-symbolic 2D engineering drawing and 3D CAD verification system combining `Ultralytics YOLO` symbol detection, `PyMuPDF` vector geometry, `STEP AP242` / `SolidCraft` 3D B-Rep inspection, 600+ deterministic `ASME Y14.5 / AS9102` rules, and a leak-free `YOLO + ChatML SFT` active-learning compiler (`vericad-compile`).
 
 ---
 
-## Why This Project Matters for CAD AI
+## 1. Problem & design
 
-Safety-critical aerospace and mechanical drawings (`BOMs`, `GD&T datums`, `hole callouts`, `welds`, `title blocks`) break naive "PDF-to-LLM" wrappers: pure VLMs hallucinate decimal tolerances, confuse multi-sheet views, and cannot localize sub-millimeter symbols reliably.
+Safety-critical aerospace and mechanical drawings (`BOMs`, `GD&T datums`, `hole callouts`, `welds`, `title blocks`) break naive PDF-to-VLM wrappers: pure VLMs hallucinate decimal tolerances, confuse multi-sheet views, and fail to localize sub-millimeter symbols reliably.
 
-**VERICAD bridges perception, CAD geometry, and deterministic engineering metrology:**
-1. **Multi-Modal Perception:** `YOLO v27` symbol/region detection + vector `PyMuPDF` / `DXF` geometry + classical OCR + 3D `STEP AP242` & Rust `SolidCraft` B-Rep rendering.
-2. **Deterministic Verification:** 600+ codified `ASME Y14.5`, `ISO`, `DFM`, and `BOM↔Balloon` rules with strict evidence grounding (`Finding · Fix · Basis` + explicit `Insufficient proof` escalation).
-3. **Closed-Loop Active Learning:** Every engineer click (`✓ Good zone` / `✕ Wrong zone`, keyboard speed-review `J`/`K`/`V`/`G`/`B`/`R`, inline remarks) compiles into **leak-free SHA-256-grouped YOLO + ChatML SFT training packs**, `hard_negatives.jsonl`, and an automated `rule_gap_roadmap.md`.
+VERICAD decouples perception from deterministic engineering metrology across three layers:
+1. **Multi-modal perception:** `YOLO v27` region/symbol detection, vector `PyMuPDF` / `DXF` geometry, classical OCR, and 3D `STEP AP242` / Rust `SolidCraft` B-Rep rendering.
+2. **Deterministic verification:** 600+ codified `ASME Y14.5`, `ISO`, `DFM`, and `BOM ↔ Balloon` rules with explicit evidence grounding (`Finding · Fix · Basis`) and fail-closed `Insufficient proof` abstention.
+3. **Closed-loop active learning:** Inline engineer verdicts (`Right zone` / `Wrong zone`, keyboard speed-review `J`/`K`/`V`/`G`/`B`/`R`, checker remarks) compile into `document_sha256`-grouped YOLO and ChatML SFT datasets, `hard_negatives.jsonl`, and `rule_gap_roadmap.md`.
 
-> **IP & Confidentiality Note:** The production aerospace codebase (`LYFTIUM-INC/GOLLAMC`) stays **private** to protect proprietary industrial rulebooks and partner drawings. This repository documents the architecture, measured fail-closed ML benchmarks, real compiled dataset artifacts, and verified UI captured exclusively on public **NASA** and **NIST STEP AP242** fixtures.
+*IP & confidentiality note:* The production aerospace codebase (`LYFTIUM-INC/GOLLAMC`) stays **private** to protect proprietary industrial rulebooks and partner drawings. This repository publishes the architecture note, measured fail-closed ML baselines, real compiled dataset artifacts, the pure-Python `vericad-compile` package, and screenshots captured strictly on public **NASA** and **NIST STEP AP242** fixtures.
 
 ---
 
-## Live Product Tour (Public NASA & NIST Benchmarks)
+## 2. Interface & public fixtures (NASA & NIST)
 
 ### 1. Multi-Modal CAD Ingestion & Workstation Readiness (`Step 1 — Drawing Pre-Check`)
 Ingests 2D `.pdf` / `.dxf` / raster drawings alongside optional `.step` / `.catpart` / `.catproduct` / ENOVIA SmarTeam exports, verifying local `YOLO`, `SolidCraft MCP`, `C+ Rulebooks`, and `DFM` capability status up front.
@@ -128,8 +123,7 @@ Key guarantees tested in [GitHub Actions CI](.github/workflows/ci.yml) (`tests/t
 
 ---
 
-## Contact
+## Links
 
-**`lyftium`** · Applied AI Engineer · Computer Vision · Data Scientist (CAD & Manufacturing)  
-Paris, France · FR / EN · Open to CDI / Freelance roles  
+`lyftium` · Paris, France · FR / EN  
 [Portfolio](https://lyftium.github.io) · [GitHub](https://github.com/lyftium) · [Kaggle](https://www.kaggle.com/lyftium)
