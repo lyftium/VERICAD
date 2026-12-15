@@ -16,10 +16,10 @@ Safety-critical aerospace and mechanical drawings (`BOMs`, `GD&T datums`, `hole 
 
 VERICAD decouples perception from deterministic engineering metrology across three layers:
 1. **Multi-modal perception:** `YOLO v27` region/symbol detection, vector `PyMuPDF` / `DXF` geometry, classical OCR, and 3D `STEP AP242` / Rust `SolidCraft` B-Rep rendering.
-2. **Deterministic verification:** 600+ codified `ASME Y14.5`, `ISO`, `DFM`, and `BOM ↔ Balloon` rules with explicit evidence grounding (`Finding · Fix · Basis`) and fail-closed `Insufficient proof` abstention.
+2. **Deterministic verification:** 600+ codified `ASME Y14.5`, `ISO`, `DFM`, and `BOM ↔ Balloon` rules with explicit evidence grounding (`Finding · Fix · Basis`) and explicit `Insufficient proof` abstention.
 3. **Closed-loop active learning:** Inline engineer verdicts (`Right zone` / `Wrong zone`, keyboard speed-review `J`/`K`/`V`/`G`/`B`/`R`, checker remarks) compile into `document_sha256`-grouped YOLO and ChatML SFT datasets, `hard_negatives.jsonl`, and `rule_gap_roadmap.md`.
 
-*Fixtures & scope:* This repository publishes the architecture note, measured fail-closed ML baselines, real compiled dataset artifacts, the pure-Python `vericad-compile` package, and screenshots captured on public **NASA** and **NIST STEP AP242** fixtures.
+*Fixtures & scope:* This repository publishes the architecture note, measured ML baselines, real compiled dataset artifacts, the pure-Python `vericad-compile` package, and screenshots captured on public **NASA** and **NIST STEP AP242** fixtures.
 
 ---
 
@@ -104,11 +104,11 @@ Key guarantees tested in [GitHub Actions CI](.github/workflows/ci.yml) (`tests/t
 
 ---
 
-## Measured Model Readiness (Fail-Closed Governance)
+## Measured Model Readiness
 
 | Component | Evaluated Setup | Measured Baseline | Release Governance |
 |---|---|---|---|
-| **Object & Symbol Detector** | `Ultralytics YOLO` (`yolo_v27`, incumbent `KEEP_V27`) | Train peak `mAP@50 ≈ 0.686`; frozen real-PDF cohort (`n=14`) `≈ 0.80`; synthetic `CADSy` mix blocked from promotion | `0.82` locked-contract target (`FAIL_CLOSED` — assistive localization only) |
+| **Object & Symbol Detector** | `Ultralytics YOLO` (`yolo_v27`, incumbent `KEEP_V27`) | Train peak `mAP@50 ≈ 0.686`; frozen real-PDF cohort (`n=14`) `≈ 0.80`; synthetic `CADSy` mix blocked from promotion | `0.82` locked-contract target (assistive localization only) |
 | **Multimodal VLM** | `LLaVA v6` LoRA (`rank=64`) | Post-train eval (`n=181` images): aggregate `F1 = 0.5827` | Target `>= 0.70` (`pilot` status — never decides compliance) |
 | **End-to-End OCR VLM** | `Donut` (`R-ARX-4`) | Terminated (`STOP`, `donut_go = false`) | Replaced by `PyMuPDF` vector parsing + classical OCR |
 | **Workbench + Rules + MCP** | 600+ checks · 82 MCP tools · `SolidCraft` 3D B-Rep | Verified E2E on NASA / NIST AP242 / industrial test suites | **Production** — engineer retains final sign-off |

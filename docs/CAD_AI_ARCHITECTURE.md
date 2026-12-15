@@ -12,7 +12,7 @@ Engineering drawings (`ASME Y14.5`, `ISO 128/1101`, `AS9102 FAIR`) differ fundam
 - **Cross-region & cross-sheet coupling:** A ballooned item `14` in Zone `F4` on Sheet 1 must reconcile against row `14` (`MS20500-428`) in a BOM table, a machining callout note, and a 3D `STEP AP242` / `CATProduct` instance.
 - **Zero tolerance for ungrounded confidence:** When OCR fails on a scanned title block or chamfer note, fabricating a compliant reading is worse than escalating `Insufficient proof`.
 
-**Design consequence:** VERICAD decouples **perception** (`YOLO v27`, `PyMuPDF` vector paths, classical OCR, `STEP AP242` B-Rep) from **deterministic compliance reasoning** (600+ codified rules) and keeps an explicit **fail-closed honesty gate** between assistive suggestions and engineer sign-off.
+**Design consequence:** VERICAD decouples **perception** (`YOLO v27`, `PyMuPDF` vector paths, classical OCR, `STEP AP242` B-Rep) from **deterministic compliance reasoning** (600+ codified rules) and keeps an explicit **evidence threshold** between assistive suggestions and engineer sign-off.
 
 ---
 
@@ -26,7 +26,7 @@ Engineering drawings (`ASME Y14.5`, `ISO 128/1101`, `AS9102 FAIR`) differ fundam
 ### B. 3D CAD & MBD/PMI Inspection (`STEP AP242`, `CATIA V5/V6`, `SolidCraft MCP`)
 - **B-Rep & Topology Metrics:** Uses the Rust-backed `SolidCraft CAD MCP` (`720×380` GPU shaded orthogonal/isometric/section rendering + face/edge topology + exact volume & surface area) alongside CadQuery STEP geometry inspection.
 - **2D ↔ 3D Cross-Check:** Compares 2D extracted BOM part numbers, overall envelope dimensions, and datums against 3D `STEP AP242` / `CATProduct` instances to catch missing parts or PMI conflicts before release.
-- **Fail-Closed PLM Connectors:** ENOVIA `SmarTeam` & `CATIA V5` auto-linkers degrade safely to local JSON/STEP import when offline (`NOT_CONFIGURED`) without mocking external approvals.
+- **Safe Offline PLM Connectors:** ENOVIA `SmarTeam` & `CATIA V5` auto-linkers degrade safely to local JSON/STEP import when offline (`NOT_CONFIGURED`) without mocking external approvals.
 
 ### C. 82-Tool Canonical MCP Platform
 VERICAD exposes CAD, Vision, and Metrology primitives to autonomous coding and engineering agents via three canonical Model Context Protocol servers:
@@ -36,7 +36,7 @@ VERICAD exposes CAD, Vision, and Metrology primitives to autonomous coding and e
 
 ---
 
-## 3. Fail-Closed Model Evaluation & Release Discipline
+## 3. Model Evaluation & Release Thresholds
 
 Instead of reporting unverified accuracy numbers, VERICAD separates **platform/rules readiness** (`Production`) from **ML model weights release** (`BLOCKED`):
 
