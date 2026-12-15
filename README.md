@@ -19,7 +19,7 @@ VERICAD decouples perception from deterministic engineering metrology across thr
 2. **Deterministic verification:** 600+ codified `ASME Y14.5`, `ISO`, `DFM`, and `BOM ↔ Balloon` rules with explicit evidence grounding (`Finding · Fix · Basis`) and fail-closed `Insufficient proof` abstention.
 3. **Closed-loop active learning:** Inline engineer verdicts (`Right zone` / `Wrong zone`, keyboard speed-review `J`/`K`/`V`/`G`/`B`/`R`, checker remarks) compile into `document_sha256`-grouped YOLO and ChatML SFT datasets, `hard_negatives.jsonl`, and `rule_gap_roadmap.md`.
 
-*IP & confidentiality note:* The production aerospace codebase (`LYFTIUM-INC/GOLLAMC`) stays **private** to protect proprietary industrial rulebooks and partner drawings. This repository publishes the architecture note, measured fail-closed ML baselines, real compiled dataset artifacts, the pure-Python `vericad-compile` package, and screenshots captured strictly on public **NASA** and **NIST STEP AP242** fixtures.
+*Fixtures & scope:* This repository publishes the architecture note, measured fail-closed ML baselines, real compiled dataset artifacts, the pure-Python `vericad-compile` package, and screenshots captured on public **NASA** and **NIST STEP AP242** fixtures.
 
 ---
 
