@@ -7,11 +7,12 @@ from collections.abc import Iterable, Mapping
 from datetime import datetime, timezone
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 import shutil
 import statistics
-from typing import Any
+from typing import Any, TypeGuard
 
 YOLO_CLASS_MAP: dict[str, int] = {
     "title_block": 0,
@@ -111,7 +112,8 @@ def summarize_corpus(records: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
         dn = str(rec.get("drawing_number") or rec.get("document_sha256") or rec.get("sample_id") or "")
         if dn:
             drawings.add(dn)
-        stats = rec.get("stats") if isinstance(rec.get("stats"), Mapping) else {}
+        raw_stats = rec.get("stats")
+        stats: Mapping[str, Any] = raw_stats if isinstance(raw_stats, Mapping) else {}
         total_tp += int(stats.get("n_tp") or 0)
         total_fp += int(stats.get("n_fp") or 0)
         total_yolo_boxes += int(stats.get("n_yolo_labels") or 0)
@@ -159,7 +161,22 @@ def summarize_corpus(records: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
     }
 
 
-def _positive_yolo_and_fp(rec: Mapping[str, Any]) -> tuple[list[str], list[dict[str, Any]]]:
+def _valid_xywh(xywh: Any) -> TypeGuard[list[int | float]]:
+    """Return True if *xywh* contains 4 finite normalized floats in [0.0, 1.0]."""
+    if not isinstance(xywh, list) or len(xywh) != 4:
+        return False
+    for val in xywh:
+        if isinstance(val, bool) or not isinstance(val, (int, float)):
+            return False
+        fval = float(val)
+        if not math.isfinite(fval) or fval < 0.0 or fval > 1.0:
+            return False
+    return True
+
+
+def _positive_yolo_and_fp(
+    rec: Mapping[str, Any],
+) -> tuple[list[str], list[dict[str, Any]], bool]:
     """Filter out ``FP`` detections from positive YOLO labels into hard negatives."""
     detections = rec.get("yolo_detections")
     if isinstance(detections, list) and detections:
@@ -170,19 +187,26 @@ def _positive_yolo_and_fp(rec: Mapping[str, Any]) -> tuple[list[str], list[dict[
                 continue
             cls_id = det.get("class_id")
             xywh = det.get("xywh_center")
-            if not isinstance(cls_id, int) or not isinstance(xywh, list) or len(xywh) != 4:
+            if (
+                isinstance(cls_id, bool)
+                or not isinstance(cls_id, int)
+                or cls_id < 0
+                or not _valid_xywh(xywh)
+            ):
                 continue
             if str(det.get("label_quality") or "").upper() == "FP":
                 fp_items.append(dict(det))
             else:
-                pos_lines.append(f"{cls_id} {xywh[0]} {xywh[1]} {xywh[2]} {xywh[3]}")
-        return pos_lines, fp_items
+                pos_lines.append(
+                    f"{cls_id} {float(xywh[0])} {float(xywh[1])} {float(xywh[2])} {float(xywh[3])}"
+                )
+        return pos_lines, fp_items, True
 
     fallback_lines = [str(line) for line in (rec.get("yolo_txt_labels") or []) if str(line).strip()]
     fallback_fp = [
         dict(item) for item in (rec.get("hard_negatives") or []) if isinstance(item, Mapping)
     ]
-    return fallback_lines, fallback_fp
+    return fallback_lines, fallback_fp, False
 
 
 def compile_active_learning_pack(
@@ -232,16 +256,18 @@ def compile_active_learning_pack(
         group_key = str(rec.get("document_sha256") or rec.get("drawing_number") or safe_sid)
         split = assign_leak_free_split(group_key, val_ratio=val_ratio)
 
-        raw_dn = str(rec.get("drawing_number") or "")
+        raw_dn = str(rec.get("drawing_number") or "").strip()
         out_dn = redact_identifier(raw_dn) if (anonymize and raw_dn) else raw_dn
+        tb = rec.get("title_block")
+        tb_dn = str(tb.get("drawing_number") or "").strip() if isinstance(tb, Mapping) else ""
 
         eng = rec.get("engineer_telemetry")
         if isinstance(eng, Mapping):
             dur = eng.get("session_duration_s")
-            if isinstance(dur, (int, float)) and dur >= 0:
+            if isinstance(dur, (int, float)) and not isinstance(dur, bool) and dur >= 0:
                 durations.append(float(dur))
 
-        pos_lines, fp_items = _positive_yolo_and_fp(rec)
+        pos_lines, fp_items, has_explicit_detections = _positive_yolo_and_fp(rec)
         if not anonymize:
             png_src = asset_root / f"{raw_sid}.png"
             if png_src.is_file():
@@ -254,22 +280,31 @@ def compile_active_learning_pack(
                 "\n".join(pos_lines) + "\n", encoding="utf-8"
             )
             yolo_labels[split] += 1
-        elif txt_src.is_file():
+        elif not has_explicit_detections and txt_src.is_file():
             shutil.copy2(txt_src, yolo_dir / "labels" / split / f"{out_sid}.txt")
             yolo_labels[split] += 1
+
+        redact_pairs: list[tuple[str, str]] = []
+        if anonymize:
+            candidates: dict[str, str] = {}
+            if raw_sid and raw_sid != out_sid:
+                candidates[raw_sid] = out_sid
+            if safe_sid and safe_sid != out_sid:
+                candidates[safe_sid] = out_sid
+            if raw_dn and out_dn:
+                candidates[raw_dn] = out_dn
+            if tb_dn:
+                candidates[tb_dn] = out_dn if tb_dn == raw_dn and out_dn else redact_identifier(tb_dn)
+            redact_pairs = sorted(candidates.items(), key=lambda kv: len(kv[0]), reverse=True)
 
         for pair in rec.get("sft_instruction_pairs") or []:
             if not isinstance(pair, Mapping):
                 continue
             prompt = str(pair.get("prompt") or "")
             completion = str(pair.get("completion") or "")
-            if anonymize:
-                if raw_dn:
-                    prompt = prompt.replace(raw_dn, out_dn)
-                    completion = completion.replace(raw_dn, out_dn)
-                if raw_sid and raw_sid != out_sid:
-                    prompt = prompt.replace(raw_sid, out_sid)
-                    completion = completion.replace(raw_sid, out_sid)
+            for secret, replacement in redact_pairs:
+                prompt = prompt.replace(secret, replacement)
+                completion = completion.replace(secret, replacement)
             chat_row = {
                 "messages": [
                     {
