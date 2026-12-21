@@ -107,7 +107,7 @@ Key guarantees tested in [GitHub Actions CI](.github/workflows/ci.yml) (`tests/t
 
 | Component | Evaluated Setup | Measured Baseline | Release Governance |
 |---|---|---|---|
-| **Object & Symbol Detector** | `Ultralytics YOLO` (`yolo_v27`, incumbent `KEEP_V27`) | Train peak `mAP@50 ≈ 0.686`; frozen real-PDF cohort (`n=14`) `≈ 0.80`; synthetic `CADSy` mix blocked from promotion | `0.82` locked-contract target (assistive localization only) |
+| **Object & Symbol Detector** | `Ultralytics YOLO` (`yolo_v27`) | Train peak `mAP@50 ≈ 0.686`; frozen real-PDF cohort (`n=14`) `≈ 0.80`; synthetic `CADSy` mix blocked from promotion | `0.82` locked-contract target (assistive localization only) |
 | **Multimodal VLM** | `LLaVA v6` LoRA (`rank=64`) | Post-train eval (`n=181` images): aggregate `F1 = 0.5827` | Target `>= 0.70` (`pilot` status — never decides compliance) |
 | **End-to-End OCR VLM** | `Donut` (`R-ARX-4`) | Terminated (`STOP`, `donut_go = false`) | Replaced by `PyMuPDF` vector parsing + classical OCR |
 | **Workbench + Rules + MCP** | 600+ checks · 82 MCP tools · `CATIA R21` / `SmarTeam` / `SolidCraft` | Verified E2E on NASA / NIST AP242 / industrial test suites | **Production** — engineer retains final sign-off |
