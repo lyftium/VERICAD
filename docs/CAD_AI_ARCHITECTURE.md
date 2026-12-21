@@ -20,7 +20,7 @@ Engineering drawings (`ASME Y14.5`, `ISO 128/1101`, `AS9102 FAIR`) differ fundam
 
 ### A. 2D Drawing Perception Pipeline
 1. **Vector-First Extraction (`PyMuPDF` + `ezdxf`):** Extracts exact PDF text spans, rotation matrices, and DXF entities directly when native CAD vectors exist, eliminating OCR noise on digital exports.
-2. **Spatial Symbol & Zone Detector (`Ultralytics YOLO v27`, `KEEP_V27`):** Localizes 8 normalized engineering regions/primitives (`title_block`, `revision_block`, `bom_table`, `balloon`, `dimension`, `gdt_fcf`, `note_block`, `hole_callout`) into normalized `[cx, cy, w, h]` coordinates.
+2. **Spatial Symbol & Zone Detector (`Ultralytics YOLO v27`):** Localizes 8 normalized engineering regions/primitives (`title_block`, `revision_block`, `bom_table`, `balloon`, `dimension`, `gdt_fcf`, `note_block`, `hole_callout`) into normalized `[cx, cy, w, h]` coordinates.
 3. **Evidence Grounding:** Every checklist control renders an exact bounding-box crop in the UI (`zone F4`, `top-left`, etc.) or explicitly declines with `location not read` / `Insufficient proof`.
 
 ### B. 3D CAD & MBD/PMI Inspection (`STEP AP242`, `CATIA V5/V6`, `SolidCraft MCP`)
@@ -42,7 +42,7 @@ Instead of reporting unverified accuracy numbers, VERICAD separates **platform/r
 
 | Track | Measured Baseline | Failure Mode Caught | Production Posture |
 |---|---|---|---|
-| **YOLO Detector (`yolo_v27`)** | Train peak `mAP@50 ≈ 0.686`; headline real-PDF (`n=14`) `≈ 0.80` | Synthetic `CADSy` training mix boosted Dim-silver without improving real FCF detection → blocked promotion (`KEEP_V27`) | Assistive localization only; UI requires checker zone confirmation |
+| **YOLO Detector (`yolo_v27`)** | Train peak `mAP@50 ≈ 0.686`; headline real-PDF (`n=14`) `≈ 0.80` | Synthetic `CADSy` training mix boosted Dim-silver without improving real FCF detection → blocked promotion | Assistive localization only; UI requires checker zone confirmation |
 | **Multimodal VLM (`llava_v6` LoRA `r=64`)** | Aggregate `F1 = 0.5827` (`n=181` eval images) | Below `0.70` release floor | `pilot` only; never emits autonomous compliance verdicts |
 | **Donut (`R-ARX-4`)** | Stopped (`donut_go = false`) | Sequence fragility on dense tabular title blocks | Replaced by `PyMuPDF` vector rules + classical OCR |
 
