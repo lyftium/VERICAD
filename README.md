@@ -130,4 +130,4 @@ CI on this repository checks the compiler contract:
 ## Contact
 
 `lyftium` · FR / EN · Paris  
-[Portfolio](https://lyftium.github.io) · [GitHub](https://github.com/lyftium) · [Product walkthrough](https://lyftium.github.io/vericad.html)
+[contact@lyftium.com](mailto:contact@lyftium.com) · [Portfolio](https://lyftium.github.io) · [GitHub](https://github.com/lyftium) · [Product walkthrough](https://lyftium.github.io/vericad.html)
