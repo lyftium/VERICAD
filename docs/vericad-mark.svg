@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="vericadMarkTitle">
+  <title id="vericadMarkTitle">VERICAD mark</title>
+  <style>
+    .ink { fill: #101013; }
+    .line { fill: none; stroke: #101013; stroke-width: 1.35; stroke-linejoin: round; stroke-linecap: round; }
+    .hair { fill: none; stroke: #5c5c62; stroke-width: 1.15; }
+    .face { fill: #ffffff; stroke: #101013; stroke-width: 1.45; stroke-linejoin: round; }
+    .accent { fill: none; stroke: #e24a00; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+    .tick { fill: #e24a00; }
+    @media (prefers-color-scheme: dark) {
+      .ink { fill: #fafaf4; }
+      .line { stroke: #fafaf4; }
+      .hair { stroke: #a8a89e; }
+      .face { fill: #1a1a1e; stroke: #fafaf4; }
+      .accent { stroke: #ff6a2a; }
+      .tick { fill: #ff6a2a; }
+    }
+  </style>
+  <g transform="translate(3 1)">
+    <rect class="hair" x="1" y="8" width="30" height="42"/>
+    <path class="hair" d="M1 17.5 H31"/>
+    <path class="hair" d="M7.5 17.5 V50"/>
+    <path class="hair" d="M12 26 H26"/>
+    <path class="hair" d="M12 32 H23"/>
+    <path class="hair" d="M12 38 H25"/>
+    <path class="face" d="M36 14 L54.5 24.5 L36 35 L17.5 24.5 Z"/>
+    <path class="face" d="M17.5 24.5 L36 35 L36 56 L17.5 45.5 Z"/>
+    <path class="face" d="M36 35 L54.5 24.5 L54.5 45.5 L36 56 Z"/>
+    <path class="accent" d="M28.4 42.4 L33.8 48.2 L46.6 33.8"/>
+  </g>
+</svg>
