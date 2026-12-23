@@ -4,13 +4,13 @@
 
 # VERICAD | Computer vision for aerospace drawing review
 
-**How many nuts does this assembly need?** In NASA’s sample drawing, item 13 appears twice in section A–A. The parts list specifies **four** nuts, part `MS20500-1214`. Counting the labels would give the engineer the wrong answer.
+**Can an engineer verify what the model read?** I built a workbench that shows where a reading came from and lets the reviewer reject a misplaced highlight. The public Python tools turn those decisions into training data.
 
 **[Explore the interactive NASA drawing](https://lyftium.github.io/vericad.html)** · [Run the public compiler](#open-source-compiler) · [Architecture](docs/CAD_AI_ARCHITECTURE.md) · [Portfolio](https://lyftium.github.io)
 
-[![VERICAD highlights the thread callout in row 14 for human review](docs/screenshots/02-annotated-drawing.png)](https://lyftium.github.io/vericad.html#interface)
+[![A proposed region on an exploded mechanism and its source crop](docs/screenshots/02-annotated-drawing.png)](https://lyftium.github.io/vericad.html#interface)
 
-*Local workbench, French interface. The open finding above concerns row 14. [See item 13 and both of its labels below](#3-parts-list-and-balloon-review).*
+*English interface, local run on a detail from NASA GSFC Figure 24. The orange box is an estimated location awaiting review.*
 
 ## What I built
 
@@ -49,13 +49,17 @@ Drop a PDF, DXF, or raster sheet. Optional 3D inputs include STEP, `.3dxml`, and
 
 ### 2. Findings on the drawing
 
-Split-pane review links each finding to sheet coordinates and a cropped proof. Checkers confirm whether the reading sits in the right zone.
+In the shuttle payload example, VERICAD reads `584.00` but cannot establish a unit from this excerpt. The reviewer should check the complete source before suggesting a change. A missing unit in a crop does not establish an error in the drawing.
+
+![An engineer checks a dimension on the shuttle payload outline](docs/screenshots/07-shuttle.png)
+
+**Image sources.** The English screenshots use details from the [public manual](examples/public_cad/README.md), PDF pages 62 (mechanical schematic, rotated upright), 64 (shuttle outline) and 92 (parts list). The screenshots show local review sessions. The reproducible 14-item extraction uses only page 92.
 
 [Inspect the full-resolution drawing view](docs/screenshots/02-annotated-drawing.png)
 
 ### 3. Parts list and balloon review
 
-On the NASA sheet the local run linked 14 parts list rows to 19 numbered labels. Filtering for `MS20500` leaves three rows. Select item 13 to see its two source crops next to the quantity of four. An additional line without a readable item number remains flagged for review.
+On PDF page 92 the local run linked 14 parts list rows to 19 numbered labels. Filtering for `MS20500` leaves three rows. Select item 13 to see its two source crops next to the quantity of four. An additional line without a readable item number remains flagged for review.
 
 ![Item 13 in the parts list, with two matching labels and four nuts required](docs/screenshots/03-checklist-review.png)
 
@@ -71,7 +75,7 @@ I used the independent NIST CTC-02 model to exercise the 3D viewer. These two ca
 
 Export the review dossier, first-article draft, and marked PDF. The same session can compile checker feedback into local training packs, with optional SHA-256 redaction of part numbers and customer names.
 
-![VERICAD export and training-pack compiler](docs/screenshots/05-export-active-learning.png)
+![Selected shuttle measurement and draft feedback for the designer](docs/screenshots/05-export-active-learning.png)
 
 ---
 

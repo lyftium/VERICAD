@@ -10,7 +10,7 @@ Public open-source repository for **VERICAD**: leak-free `vericad-compile` CLI (
 | Test Suites | `tests/` | Unit (`test_compiler.py`), Hypothesis property tests (`test_compiler_properties.py`), and CAD-eval prompt guards (`test_cad_sheet_agent_eval.py`) |
 | Public Fixtures | `examples/` | `NASA GSFC-X-673` review record, compiled YOLO/ChatML/roadmap samples, and unmodified NASA/NIST source files in `examples/public_cad/` |
 | CAD sheet eval | `bench/` | Frozen NASA page-92 agent pass rules (`PASS_RULE.md`, `PASS_RULE_RERUN.md`), harnesses, and gold used only by the scorer |
-| Docs & Captures | `docs/` | Technical architecture (`docs/CAD_AI_ARCHITECTURE.md`) and 6 NASA/NIST PNGs |
+| Docs & Captures | `docs/` | Technical architecture (`docs/CAD_AI_ARCHITECTURE.md`) and 7 NASA/NIST PNGs |
 | Verification CLI | `scripts/verify_repo.py` | Cold-start gate: validates `AGENTS.md`, links, privacy, and raw/anonymized compiler E2E |
 
 ## Verification Commands
