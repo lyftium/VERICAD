@@ -17,6 +17,7 @@ GOLD = REPO_ROOT / "bench" / "gold_nasa_p092_part_numbers.json"
 PASS_RULE = REPO_ROOT / "bench" / "PASS_RULE.md"
 PASS_RULE_RERUN = REPO_ROOT / "bench" / "PASS_RULE_RERUN.md"
 PRIOR_RESULT = REPO_ROOT / "results" / "nasa-p092-qwen2vl-2b-q4.json"
+RERUN_RESULT = REPO_ROOT / "results" / "nasa-p092-qwen2vl-2b-q4-rerun.json"
 
 
 def _prompt_strings(harness: Path) -> tuple[str, str]:
@@ -93,4 +94,17 @@ def test_first_published_result_stays_zero_of_one() -> None:
     assert payload["n"] == 1
     assert payload["passed"] == 0
     assert payload["turn1_stdout"] == '{"bbox":[454,234,545,319]}'
+
+
+def test_rerun_published_result_is_zero_of_one() -> None:
+    payload = json.loads(RERUN_RESULT.read_text(encoding="utf-8"))
+    assert payload["n"] == 1
+    assert payload["passed"] == 0
+    assert payload["prior_published_pass"] == "0/1"
+    assert payload["turn1_stdout"] == '{"bbox":[0.10,0.20,0.40,0.55]}.'
+    assert payload["predicted_part_numbers"] == []
+    gold = json.loads(GOLD.read_text(encoding="utf-8"))["part_numbers"]
+    joined = RERUN_RESULT.read_text(encoding="utf-8")
+    for part_number in gold:
+        assert part_number not in joined
 

@@ -112,8 +112,9 @@ Key guarantees tested in [GitHub Actions CI](.github/workflows/ci.yml) (`tests/t
 | **End-to-End OCR VLM** | `Donut` (`R-ARX-4`) | Terminated (`STOP`, `donut_go = false`) | Replaced by `PyMuPDF` vector parsing + classical OCR |
 | **Workbench + Rules + MCP** | 600+ checks · 82 MCP tools · `CATIA R21` / `SmarTeam` / `SolidCraft` | Verified E2E on NASA / NIST AP242 / industrial test suites | **Production** — engineer retains final sign-off |
 | **NASA sheet agent loop** | `Qwen2-VL-2B-Instruct` Q4_K_M, CPU, page 92 of `NASA_GSFC-X-673-64-1F.pdf` | `n=1`, pass `0/1`. Turn-1 box `[454, 234, 545, 319]` failed the frozen `[0, 1]` parser, so part-number turn 2 never ran | Not a YOLO / LLaVA score, not a NIST STEP score, not a production CAD-agent score. Raw result: [`results/nasa-p092-qwen2vl-2b-q4.json`](results/nasa-p092-qwen2vl-2b-q4.json) |
+| **NASA sheet agent loop rerun** | Same Qwen2-VL-2B Q4_K_M path, CPU, page 92. New frozen rule in `bench/PASS_RULE_RERUN.md`. Prompt asked for normalized `[0, 1]` boxes. Parser unchanged. | `n=1`, pass `0/1`. Turn 1 copied the prompt example `{"bbox":[0.10,0.20,0.40,0.55]}`. The parser accepted that box. Turn 2 returned item numbers `1`–`14`, not the 14 gold part numbers | Not a YOLO / LLaVA score, not a NIST STEP score, not a production CAD-agent score. Does not rewrite the first `0/1`. Raw result: [`results/nasa-p092-qwen2vl-2b-q4-rerun.json`](results/nasa-p092-qwen2vl-2b-q4-rerun.json) |
 
-The NASA sheet loop sees the page image only. Gold part numbers stay in the scorer. The agent did not call a checker that returns the answer.
+The NASA sheet loop sees the page image only. Gold part numbers stay in the scorer. The agent did not call a checker that returns the answer. Only page 92 of the NASA PDF has a filled list of material with extractable part numbers. The NIST STEP file is published and not scored: this repository has no STEP verifier.
 
 ---
 
