@@ -18,7 +18,7 @@ VERICAD decouples perception from deterministic engineering metrology across thr
 2. **Internal engineering tooling & PLM/CAD integration:** Live `CATIA V5 R21` COM inspection (active `.CATDrawing` auto-preview), `.3dxml` / `STEP AP242` / Rust `SolidCraft` B-Rep rendering, `ENOVIA SmarTeam` part-number-only BOM sync (flattening internal CATIA Components), `82` MCP tools, and zero-cloud local execution backed by 600+ `ASME Y14.5 / AS9102 Rev C` checks and `Insufficient proof` abstention.
 3. **Automated reliability & MLOps loop:** CI contract gates, SmartBox Designer/Checker Accept/Reject & Redline PDF handoffs, and leak-free `document_sha256`-grouped `YOLO + ChatML SFT` dataset compilation with `hard_negatives.jsonl` and `rule_gap_roadmap.md`.
 
-*Fixtures & scope:* This repository publishes the architecture note, measured ML baselines, real compiled dataset artifacts, the pure-Python `vericad-compile` package, and screenshots captured on public **NASA** and **NIST STEP AP242** fixtures.
+*Fixtures & scope:* This repository publishes the architecture note, measured ML baselines, real compiled dataset artifacts, the pure-Python `vericad-compile` package, screenshots captured on public **NASA** and **NIST STEP AP242** fixtures, and the unmodified source files in [`examples/public_cad/`](examples/public_cad/).
 
 ---
 
@@ -111,6 +111,9 @@ Key guarantees tested in [GitHub Actions CI](.github/workflows/ci.yml) (`tests/t
 | **Multimodal VLM** | `LLaVA v6` LoRA (`rank=64`) | Post-train eval (`n=181` images): aggregate `F1 = 0.5827` | Target `>= 0.70` (`pilot` status — never decides compliance) |
 | **End-to-End OCR VLM** | `Donut` (`R-ARX-4`) | Terminated (`STOP`, `donut_go = false`) | Replaced by `PyMuPDF` vector parsing + classical OCR |
 | **Workbench + Rules + MCP** | 600+ checks · 82 MCP tools · `CATIA R21` / `SmarTeam` / `SolidCraft` | Verified E2E on NASA / NIST AP242 / industrial test suites | **Production** — engineer retains final sign-off |
+| **NASA sheet agent loop** | `Qwen2-VL-2B-Instruct` Q4_K_M, CPU, page 92 of `NASA_GSFC-X-673-64-1F.pdf` | `n=1`, pass `0/1`. Turn-1 box `[454, 234, 545, 319]` failed the frozen `[0, 1]` parser, so part-number turn 2 never ran | Not a YOLO / LLaVA score, not a NIST STEP score, not a production CAD-agent score. Raw result: [`results/nasa-p092-qwen2vl-2b-q4.json`](results/nasa-p092-qwen2vl-2b-q4.json) |
+
+The NASA sheet loop sees the page image only. Gold part numbers stay in the scorer. The agent did not call a checker that returns the answer.
 
 ---
 

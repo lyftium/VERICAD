@@ -1,0 +1,21 @@
+{
+  "fixture": "examples/public_cad/NASA_GSFC-X-673-64-1F.pdf",
+  "page": 92,
+  "source": "page-92 PDF text layer, items 1-14 list of material",
+  "part_numbers": [
+    "GD1416678",
+    "GC1416680",
+    "GC1416640",
+    "GC1416681",
+    "GD1416679",
+    "GC1416638",
+    "GC1416637",
+    "GC1416636",
+    "GC1416635-1",
+    "GC1416639-1",
+    "MS35308-314",
+    "MS20500-1018",
+    "MS20500-1214",
+    "MS20500-428"
+  ]
+}
