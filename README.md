@@ -2,34 +2,40 @@
   <img src="docs/vericad-logo.svg" alt="VERICAD" width="380" height="80" />
 </p>
 
-# VERICAD
+# VERICAD | Computer vision for aerospace drawing review
 
-**Local drawing checks for aerospace and mechanical drawings.**  
-Runs on premise. The engineer keeps the final sign-off.
+**How many nuts does this assembly need?** In NASA’s sample drawing, item 13 appears twice in section A–A. The parts list specifies **four** nuts, part `MS20500-1214`. Counting the labels would give the engineer the wrong answer.
 
-[![CI](https://github.com/lyftium/VERICAD/actions/workflows/ci.yml/badge.svg)](https://github.com/lyftium/VERICAD/actions/workflows/ci.yml)
+**[Explore the interactive NASA drawing](https://lyftium.github.io/vericad.html)** · [Run the public compiler](#open-source-compiler) · [Architecture](docs/CAD_AI_ARCHITECTURE.md) · [Portfolio](https://lyftium.github.io)
 
-VERICAD runs drawing checks on aerospace and mechanical drawings, locally, on premise. Quality, methods, and design teams load a 2D sheet and optional 3D CAD on their own machines. The workbench flags title-block, BOM, GD&T, hole-callout, and note issues with sheet evidence, and the checker decides what is accepted.
+![VERICAD links a finding to its source on the drawing](docs/screenshots/02-annotated-drawing.png)
 
-Drawings stay inside the plant network. Nothing in the review loop needs a public cloud model or a shared tenant.
+## What I built
 
-[Product walkthrough](https://lyftium.github.io/vericad.html) · [Architecture](docs/CAD_AI_ARCHITECTURE.md) · [Portfolio](https://lyftium.github.io)
+I built VERICAD to help engineers check complex assemblies before submitting a drawing for review. The local workbench connects a visual finding to a specific region on the sheet. An engineer can inspect the evidence, reject the suggested location or flag an unreadable value for manual review.
 
----
+| Engineering problem | My approach |
+|---|---|
+| Small text and symbols on dense drawings | Use PDF text and geometry where available, then object detection and OCR for image regions. |
+| A part appears in more than one view | Link callouts to the bill of materials (BOM). Check quantity and revision separately against CATIA V5 and SmarTeam exports. |
+| A reviewer rejects a proposed location | Preserve the rejection as a hard negative and group pages by source document before splitting training data. |
 
-## Why teams use it
+**Public scope.** This repository contains the Python dataset compiler, a reproducible drawing example, evaluation records and screenshots. The full workbench, model weights and CAD connectors remain private. Engineers retain approval authority.
 
-Aerospace and mechanical sheets are dense: balloons, bills of material, datums, threads, welds, and title blocks sit on the same page. A generic vision model can miss a decimal, mix sheets, or invent a reading that is not on the drawing.
+## Reproduce the example
 
-VERICAD is built for that review:
+The [page-specific extraction script](bench/nasa_trace.py) reads item, quantity and part number from separate columns on PDF page 92. **14 of 14 part numbers** match the [reference list](bench/gold_nasa_p092_part_numbers.json). Both use the same public PDF text layer. This checks column alignment on one known layout. Performance on scans or unseen layouts remains unmeasured by this example.
 
-- **On-prem by default.** Pre-check, annotation, checklist, 2D/3D comparison, and export run on a local server.
-- **Evidence on the sheet.** Each finding points at a zone and a crop. If the sheet does not support a reading, the workbench can abstain with `Insufficient proof`.
-- **Checker in the loop.** Reviewers mark `Right zone` / `Wrong zone`, add remarks, and sign off. The tool never ticks them for you.
-- **Aerospace and mechanical modes.** The same workstation covers both drawing families.
-- **French and English.** The review UI switches language without leaving the local session.
+From the repository root, with Python 3.10 or newer, run
 
----
+```bash
+python -m pip install pymupdf
+python bench/nasa_trace.py
+```
+
+[Source PDF](examples/public_cad/NASA_GSFC-X-673-64-1F.pdf) · [Extracted rows and callout locations](results/nasa-trace.json)
+
+**Why keep the geometry?** In two separate single-page Qwen2-VL trials, one run failed the coordinate format check and the other returned item numbers instead of part numbers. Both scored 0/1 under their respective rules. These are separate experiments from the deterministic example. [First run](results/nasa-p092-qwen2vl-2b-q4.json) · [Rerun](results/nasa-p092-qwen2vl-2b-q4-rerun.json)
 
 ## The review loop
 
@@ -43,7 +49,7 @@ Drop a PDF, DXF, or raster sheet. Optional 3D inputs include STEP, `.3dxml`, and
 
 Split-pane review links each finding to sheet coordinates and a cropped proof. Checkers confirm whether the reading sits in the right zone.
 
-![VERICAD annotated drawing with evidence inspector](docs/screenshots/02-annotated-drawing.png)
+[Inspect the full-resolution drawing view](docs/screenshots/02-annotated-drawing.png)
 
 ### 3. Checklist speed-review
 
@@ -95,12 +101,12 @@ cd VERICAD
 pip install -e .
 
 vericad-compile \
-  --input path/to/review-record.json \
+  --input examples/nasa_gsfc_active_learning_sample.json \
   --out /tmp/vericad_pack \
   --val-ratio 0.2
 
 vericad-compile \
-  --input path/to/review-record.json \
+  --input examples/nasa_gsfc_active_learning_sample.json \
   --out /tmp/vericad_pack_anon \
   --anonymize
 ```
@@ -118,12 +124,6 @@ CI on this repository checks the compiler contract:
 - Multi-sheet drawings that share `document_sha256` never leak across train and validation splits.
 - Checker `Wrong zone` rejections leave the positive YOLO labels and go to `hard_negatives.jsonl`.
 - The compiler is Python 3.10+ standard library only.
-
----
-
-## What this repository publishes
-
-Compiler tests on this repository cover leak-free splits, hard-negative export, and SHA-256 anonymization. Workbench screenshots show the local review UI. Model weights, the full rule engine, and CAD connector source stay unpublished here. A checker still signs the drawing.
 
 ---
 
