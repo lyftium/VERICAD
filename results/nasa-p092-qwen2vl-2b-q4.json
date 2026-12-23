@@ -1,0 +1,31 @@
+{
+  "n": 1,
+  "passed": 0,
+  "fixture": "NASA GSFC-X-673-64-1F PDF page 92",
+  "pdf": "examples/public_cad/NASA_GSFC-X-673-64-1F.pdf",
+  "pdf_sha256": "a595b14ba2affe1786aa6e8e8b3863bd6c7e7ddffa16d69c1cb092bce64dc8a4",
+  "pass_rule": "bench/PASS_RULE.md",
+  "model": "Qwen2-VL-2B-Instruct Q4_K_M",
+  "model_sha256": "5745685d2e607a82a0696c1118e56a2a1ae0901da450fd9cd4f161c6b62867d7",
+  "mmproj": "mmproj-Qwen2-VL-2B-Instruct-Q8_0",
+  "mmproj_sha256": "a0ad91f00a7a80dcf84d719a61b00ee2e07b71794f4ee2dfa81a254621a8c418",
+  "runtime": "llama.cpp llama-mtmd-cli b13638",
+  "temperature": 0,
+  "image_min_tokens": 1024,
+  "full_page_px": [1836, 2376],
+  "turn1_stdout": "{\"bbox\":[454,234,545,319]}",
+  "turn1_bbox_accepted": false,
+  "turn1_reject_reason": "bbox values were outside the frozen [0, 1] range",
+  "turn2_ran": false,
+  "predicted_part_numbers": [],
+  "agent_called_answer_checker": false,
+  "turn1_seconds": 118.989,
+  "limits": [
+    "n=1 public NASA sheet",
+    "one Qwen2-VL-2B Q4_K_M run, CPU, temperature 0",
+    "turn 2 never ran because the turn-1 box failed the frozen parser",
+    "not a YOLO or LLaVA score",
+    "NIST STEP file is published but not scored in this loop",
+    "not a production CAD-agent score"
+  ]
+}
