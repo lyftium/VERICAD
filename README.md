@@ -8,7 +8,9 @@
 
 **[Explore the interactive NASA drawing](https://lyftium.github.io/vericad.html)** · [Run the public compiler](#open-source-compiler) · [Architecture](docs/CAD_AI_ARCHITECTURE.md) · [Portfolio](https://lyftium.github.io)
 
-![VERICAD links a finding to its source on the drawing](docs/screenshots/02-annotated-drawing.png)
+[![VERICAD highlights the thread callout in row 14 for human review](docs/screenshots/02-annotated-drawing.png)](https://lyftium.github.io/vericad.html#interface)
+
+*Local workbench, French interface. The open finding above concerns row 14. [See item 13 and both of its labels below](#3-parts-list-and-balloon-review).*
 
 ## What I built
 
@@ -51,17 +53,19 @@ Split-pane review links each finding to sheet coordinates and a cropped proof. C
 
 [Inspect the full-resolution drawing view](docs/screenshots/02-annotated-drawing.png)
 
-### 3. Checklist speed-review
+### 3. Parts list and balloon review
 
-Keyboard-first triage: move with `J` / `K`, verify and advance with `V`, mark zone verdicts with `G` / `B`, and attach a remark with `R`. Notes, missing dimensions, and multi-sheet search stay in the same view.
+On the NASA sheet the local run linked 14 parts list rows to 19 numbered labels. Filtering for `MS20500` leaves three rows. Select item 13 to see its two source crops next to the quantity of four. An additional line without a readable item number remains flagged for review.
 
-![VERICAD checklist review with zone verdicts](docs/screenshots/03-checklist-review.png)
+![Item 13 in the parts list, with two matching labels and four nuts required](docs/screenshots/03-checklist-review.png)
 
-### 4. 2D and 3D comparison
+### 4. STEP geometry inspection
 
-Cross-check the 2D BOM, envelope, and datums against the 3D model. The studio shows B-Rep shading, section views, and face/edge topology so a mismatch is visible before release.
+I used the independent NIST CTC-02 model to exercise the 3D viewer. These two captures show the same housing. The NASA sheet describes a different assembly, so these examples do not establish a 2D to 3D match.
 
-![VERICAD 2D and 3D comparison studio](docs/screenshots/04-engineering-3d-suite.png)
+![SolidCraft B-Rep Studio inside VERICAD](docs/screenshots/04-engineering-3d-suite.png)
+
+[Inspect the wireframe, diameter markers and overall dimensions](docs/screenshots/06-geometry.png)
 
 ### 5. Export and training packs
 
