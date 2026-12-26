@@ -12,6 +12,16 @@
 
 *English interface, local run on a detail from NASA GSFC Figure 24. The orange box is an estimated location awaiting review.*
 
+## Parametric CAD generator and STEP geometry verifier
+
+The [parametric CAD verifier](docs/parametric-cad-verifier.md) turns a JSON specification for a mounting plate, an L-bracket or a pocketed block into a STEP solid, then reads that STEP file back and checks it against the design requirements. The verifier rebuilds the solid from the STEP faces (profile, cylindrical hole surfaces, Z levels and millimetre units) instead of trusting values stored with the file. It reports one violation code per problem, such as a missing hole, a thin wall or insufficient hole-to-edge clearance.
+
+```bash
+PYTHONPATH=src python3 bench/parametric_cad/run.py --output-dir results && PYTHONPATH=src python3 -m pytest -q tests/test_parametric_cad.py
+```
+
+The benchmark uses synthetic parts only. Its scope is prismatic parts extruded along Z; see the document for the full list of checks and limits.
+
 ## What I built
 
 I built VERICAD to help engineers check complex assemblies before submitting a drawing for review. The local workbench connects a visual finding to a specific region on the sheet. An engineer can inspect the evidence, reject the suggested location or flag an unreadable value for manual review.
