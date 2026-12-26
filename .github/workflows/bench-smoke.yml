@@ -1,0 +1,35 @@
+name: bench-smoke
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  bench-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install system Tesseract OCR
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[bench-ocr,dev]"
+      - name: Lint and strict type-check (benchmark package)
+        run: |
+          flake8 --max-line-length=100 src/vericad_bench bench/drawing_structure scripts/clean_room_check.py tests/test_generator.py tests/test_verifier.py tests/test_smoke_run.py
+          mypy --strict src
+      - name: Clean-room gate and 20-sheet CPU smoke benchmark
+        run: make bench-smoke
+      - name: Upload smoke benchmark summary
+        uses: actions/upload-artifact@v4
+        with:
+          name: drawing-structure-smoke-summary
+          path: |
+            results/drawing_structure_summary.json
+            results/drawing_structure_summary.md
