@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import re
 
 from vericad_bench.schema import BomDefect, DrawingRecord, VerifierResult
@@ -21,7 +22,9 @@ _DATUM_RE = re.compile(r"^[A-Z]$")
 
 def compute_implied_bom_defects(record: DrawingRecord) -> list[BomDefect]:
     """Deterministically cross-check BOM row quantities against callout balloon counts."""
-    bom_qty_by_item: dict[int, int] = {row.item_no: row.qty for row in record.bom_rows}
+    bom_qty_by_item: dict[int, int] = {}
+    for row in record.bom_rows:
+        bom_qty_by_item[row.item_no] = bom_qty_by_item.get(row.item_no, 0) + row.qty
     bal_cnt_by_item: dict[int, int] = {}
     for bal in record.balloons:
         bal_cnt_by_item[bal.item_no] = bal_cnt_by_item.get(bal.item_no, 0) + 1
@@ -104,6 +107,16 @@ def verify_drawing(record: DrawingRecord) -> VerifierResult:
     # 3. Tolerance bounds validity (lower <= upper, nominal > 0, zone > 0)
     tol_ok = len(record.dimensions) > 0
     for dim in record.dimensions:
+        if not (
+            math.isfinite(dim.nominal)
+            and math.isfinite(dim.lower_tol)
+            and math.isfinite(dim.upper_tol)
+        ):
+            tol_ok = False
+            errors.append(
+                f"non_finite_dimension:{dim.nominal}/{dim.lower_tol}/{dim.upper_tol}"
+            )
+            continue
         if dim.nominal <= 0.0:
             tol_ok = False
             errors.append(f"non_positive_nominal:{dim.nominal}")
@@ -111,9 +124,9 @@ def verify_drawing(record: DrawingRecord) -> VerifierResult:
             tol_ok = False
             errors.append(f"inverted_tolerance:{dim.lower_tol}>{dim.upper_tol}")
     for frame in record.gdt_frames:
-        if frame.tolerance_zone <= 0.0:
+        if not math.isfinite(frame.tolerance_zone) or frame.tolerance_zone <= 0.0:
             tol_ok = False
-            errors.append(f"non_positive_gdt_zone:{frame.tolerance_zone}")
+            errors.append(f"invalid_gdt_zone:{frame.tolerance_zone}")
 
     # 4. BOM-balloon cross-check self-consistency
     implied = compute_implied_bom_defects(record)
@@ -124,8 +137,11 @@ def verify_drawing(record: DrawingRecord) -> VerifierResult:
         (d.defect_type, d.item_no, d.bom_qty, d.balloon_count)
         for d in record.bom_defects
     }
-    bom_ok = (len(record.bom_rows) > 0) and (implied_set == declared_set)
-    if not bom_ok:
+    non_pos_qty = any(row.qty <= 0 for row in record.bom_rows)
+    if non_pos_qty:
+        errors.append("non_positive_bom_qty")
+    bom_ok = (len(record.bom_rows) > 0) and (not non_pos_qty) and (implied_set == declared_set)
+    if not bom_ok and not non_pos_qty:
         errors.append("bom_defect_declaration_mismatch")
 
     # 5. GD&T datum reference integrity
@@ -139,10 +155,14 @@ def verify_drawing(record: DrawingRecord) -> VerifierResult:
         if len(frame.datums) != len(set(frame.datums)):
             gdt_ok = False
             errors.append(f"duplicate_datums:{frame.datums}")
+        declared_datums = set(record.datum_labels)
         for d in frame.datums:
             if not _DATUM_RE.match(d):
                 gdt_ok = False
                 errors.append(f"invalid_datum_letter:{d!r}")
+            elif declared_datums and d not in declared_datums:
+                gdt_ok = False
+                errors.append(f"undeclared_datum:{d!r}")
         if frame.symbol == "flatness" and len(frame.datums) > 0:
             gdt_ok = False
             errors.append("flatness_must_not_have_datums")

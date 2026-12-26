@@ -13,7 +13,7 @@ from pathlib import Path
 
 from vericad_bench.baselines.deterministic_pdf import parse_spans_to_record
 from vericad_bench.pdf_writer import PdfTextSpan
-from vericad_bench.schema import DrawingRecord, ManifestEntry
+from vericad_bench.schema import DrawingRecord, PredictorInput
 
 
 def _ocr_png_to_spans(png_path: Path, png_scale: float = 1.5) -> list[PdfTextSpan]:
@@ -105,6 +105,6 @@ class TesseractOcrBaseline:
     def is_available(self) -> bool:
         return shutil.which("tesseract") is not None
 
-    def predict(self, entry: ManifestEntry) -> DrawingRecord:
+    def predict(self, entry: PredictorInput) -> DrawingRecord:
         spans = _ocr_png_to_spans(Path(entry.png_path), png_scale=self._png_scale)
         return parse_spans_to_record(entry, spans)

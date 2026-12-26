@@ -220,6 +220,21 @@ class DrawingRecord:
 
 
 @dataclass(frozen=True)
+class PredictorInput:
+    """Privileged-free input handed to predictors (excludes gt_path and labels)."""
+
+    sheet_id: str
+    drawing_number: str
+    layout_family: str
+    split: str
+    pdf_path: str
+    png_path: str
+
+    def to_dict(self) -> dict[str, object]:
+        return asdict(self)
+
+
+@dataclass(frozen=True)
 class ManifestEntry:
     sheet_id: str
     drawing_number: str
@@ -229,6 +244,16 @@ class ManifestEntry:
     png_path: str
     gt_path: str
     has_bom_defect: bool
+
+    def to_predictor_input(self) -> PredictorInput:
+        return PredictorInput(
+            sheet_id=self.sheet_id,
+            drawing_number=self.drawing_number,
+            layout_family=self.layout_family,
+            split=self.split,
+            pdf_path=self.pdf_path,
+            png_path=self.png_path,
+        )
 
     def to_dict(self) -> dict[str, object]:
         return asdict(self)

@@ -142,7 +142,11 @@ def score_split(
     def_exact_type = 0
 
     for gt in gt_records:
-        pred = pred_by_id[gt.sheet_id]
+        pred = pred_by_id.get(gt.sheet_id)
+        if pred is None:
+            gt_def_set = {(d.defect_type, d.item_no) for d in gt.bom_defects}
+            def_fn += len(gt_def_set)
+            continue
         gt_tb = gt.title_block
         pr_tb = pred.title_block
 
@@ -181,14 +185,9 @@ def score_split(
 
         gt_def_set = {(d.defect_type, d.item_no) for d in gt.bom_defects}
         pr_def_set = {(d.defect_type, d.item_no) for d in pred.bom_defects}
-        gt_has_def = len(gt_def_set) > 0
-        pr_has_def = len(pr_def_set) > 0
-        if gt_has_def and pr_has_def:
-            def_tp += 1
-        elif not gt_has_def and pr_has_def:
-            def_fp += 1
-        elif gt_has_def and not pr_has_def:
-            def_fn += 1
+        def_tp += len(gt_def_set & pr_def_set)
+        def_fp += len(pr_def_set - gt_def_set)
+        def_fn += len(gt_def_set - pr_def_set)
         m_def = gt_def_set == pr_def_set
         def_exact_type += int(m_def)
 
@@ -198,7 +197,10 @@ def score_split(
         if verify_drawing(pred).passed:
             ver_pass += 1
 
-    def_prec = def_tp / (def_tp + def_fp) if (def_tp + def_fp) > 0 else 1.0
+    if (def_tp + def_fp) > 0:
+        def_prec = def_tp / (def_tp + def_fp)
+    else:
+        def_prec = 1.0 if (def_tp + def_fn) == 0 else 0.0
     def_rec = def_tp / (def_tp + def_fn) if (def_tp + def_fn) > 0 else 1.0
     def_f1 = (
         (2.0 * def_prec * def_rec / (def_prec + def_rec))

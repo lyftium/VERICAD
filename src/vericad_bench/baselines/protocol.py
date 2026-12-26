@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Protocol
 
-from vericad_bench.schema import DrawingRecord, ManifestEntry
+from vericad_bench.schema import DrawingRecord, PredictorInput
 
 
 class BaselinePredictor(Protocol):
@@ -21,6 +21,6 @@ class BaselinePredictor(Protocol):
         """Return True if required runtime binaries/models are present."""
         ...
 
-    def predict(self, entry: ManifestEntry) -> DrawingRecord:
+    def predict(self, entry: PredictorInput) -> DrawingRecord:
         """Extract structured CAD fields and BOM consistency defects for one sheet."""
         ...

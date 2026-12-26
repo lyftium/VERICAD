@@ -79,7 +79,7 @@ If `tesseract` is not installed on `PATH`, the `ocr` baseline is automatically m
 Implement the `BaselinePredictor` protocol in `src/vericad_bench/baselines/protocol.py`:
 
 ```python
-from vericad_bench.schema import DrawingRecord, ManifestEntry
+from vericad_bench.schema import DrawingRecord, PredictorInput
 
 class MyVlmBaseline:
     name = "my_vlm"
@@ -87,7 +87,7 @@ class MyVlmBaseline:
     def is_available(self) -> bool:
         return True
 
-    def predict(self, entry: ManifestEntry) -> DrawingRecord:
+    def predict(self, entry: PredictorInput) -> DrawingRecord:
         # Read entry.png_path, call your VLM (e.g., Pixtral / Qwen-VL),
         # parse JSON into DrawingRecord, and optionally check verify_drawing(pred).
         ...
@@ -98,3 +98,7 @@ class MyVlmBaseline:
 - **Synthetic geometry:** Part views use clean geometric silhouettes rather than dense multi-view orthographic projections or scanned blueprints with hand-drawn redlines; real-world noise (skew, stamp occlusion, dense hatching) is harder than this synthetic baseline.
 - **No GPU required:** Core generation, deterministic PDF parsing, and scoring depend only on the Python standard library and `Pillow`. OCR uses the system `tesseract` CLI via `subprocess`.
 - **Clean-room guarantee:** 100% synthetic drawing IDs (`SYN-2026-0001`..`SYN-2026-0240`) and generic mechanical parts. Zero proprietary drawings, partner identifiers, or private metrics. Verified automatically by `scripts/clean_room_check.py`.
+
+## Split Design Note
+
+The default 240-sheet benchmark uses a **4 train / 2 held-out** layout-family split (`L1`–`L4`: 160 train sheets; `L5`–`L6`: 80 unseen-layout test sheets, 40 sheets per family, zero layout overlap) so predictors see diverse inline/table/callout variants during development while reserving stacked-header and reordered-column families strictly for held-out evaluation.

@@ -165,8 +165,8 @@ def run_benchmark(
             }
             continue
         bt0 = time.perf_counter()
-        train_preds = [pred.predict(e) for e in train_entries]
-        test_preds = [pred.predict(e) for e in test_entries]
+        train_preds = [pred.predict(e.to_predictor_input()) for e in train_entries]
+        test_preds = [pred.predict(e.to_predictor_input()) for e in test_entries]
         b_elapsed = round(time.perf_counter() - bt0, 2)
 
         m_train: SplitMetrics = score_split("train", train_gt, train_preds)

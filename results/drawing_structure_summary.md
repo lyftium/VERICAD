@@ -6,7 +6,7 @@
 - **Train layout families (4):** L1_ansi_bottom_right, L2_iso_bottom_strip, L3_split_two_col, L4_compact_header_tb
 - **Unseen test layout families (2):** L5_left_bom_grid, L6_rotated_detail_block
 - **Hardware:** Intel(R) Xeon(R) Processor (8 vCPU, CPU-only)
-- **Total runtime:** 100.1 s
+- **Total runtime:** 99.25 s
 
 ## Reproduced CPU Benchmark Table
 
@@ -14,5 +14,5 @@
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | deterministic_pdf | train | 160 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
 | deterministic_pdf | test_unseen_layout | 80 | 100.0% | 0.0% | 0.0% | 100.0% | 0.0% | 0.0% | 0.0% | 79.6% | 100.0% | 0.0% | 0.0% |
-| ocr_tesseract | train | 160 | 100.0% | 93.8% | 100.0% | 100.0% | 93.8% | 66.1% | 52.5% | 79.0% | 0.0% | 0.0% | 0.0% |
-| ocr_tesseract | test_unseen_layout | 80 | 100.0% | 0.0% | 0.0% | 100.0% | 0.0% | 0.0% | 0.0% | 70.4% | 1.7% | 0.0% | 0.0% |
+| ocr_tesseract | train | 160 | 100.0% | 93.8% | 100.0% | 100.0% | 93.8% | 65.6% | 8.7% | 79.1% | 0.0% | 0.0% | 0.0% |
+| ocr_tesseract | test_unseen_layout | 80 | 100.0% | 0.0% | 0.0% | 100.0% | 0.0% | 0.0% | 0.0% | 69.5% | 1.7% | 0.0% | 0.0% |

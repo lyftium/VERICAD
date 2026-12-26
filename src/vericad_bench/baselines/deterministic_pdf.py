@@ -17,7 +17,7 @@ from vericad_bench.schema import (
     DimensionSpec,
     DrawingRecord,
     GdtFrame,
-    ManifestEntry,
+    PredictorInput,
     TitleBlock,
 )
 from vericad_bench.verifier import compute_implied_bom_defects
@@ -54,7 +54,7 @@ _DIM_BILAT_RE = re.compile(
 )
 _DIM_ASYM_RE = re.compile(
     r"DIM:\s*(DIA\s+|R)?(\d+(?:\.\d+)?)(?:\s+DEG)?\s*"
-    r"\+(\d+(?:\.\d+)?)/(-\d+(?:\.\d+)?)",
+    r"([+-]\d+(?:\.\d+)?)/([+-]\d+(?:\.\d+)?)",
     re.IGNORECASE,
 )
 _DIM_LIMIT_RE = re.compile(
@@ -110,7 +110,7 @@ def _group_spans_by_row(
 
 
 def parse_spans_to_record(
-    entry: ManifestEntry,
+    entry: PredictorInput,
     spans: list[PdfTextSpan],
 ) -> DrawingRecord:
     """Parse positioned text spans (from vector PDF or OCR) into a DrawingRecord."""
@@ -211,7 +211,7 @@ def parse_spans_to_record(
                         mod = mz.group(3).upper() if mz.group(3) else None
                         datums: list[str] = []
                         prev_x = zone_sp.x
-                        for d_sp in row[i + 2 : i + 6]:
+                        for d_sp in row[i + 2:i + 6]:
                             if d_sp.x - prev_x > 165.0:
                                 break
                             dt = d_sp.text.strip().upper()
@@ -307,6 +307,6 @@ class DeterministicPdfBaseline:
     def is_available(self) -> bool:
         return True
 
-    def predict(self, entry: ManifestEntry) -> DrawingRecord:
+    def predict(self, entry: PredictorInput) -> DrawingRecord:
         _w, _h, spans = extract_pdf_text_spans(Path(entry.pdf_path))
         return parse_spans_to_record(entry, spans)

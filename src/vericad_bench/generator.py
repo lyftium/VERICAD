@@ -339,7 +339,7 @@ class _DualRenderer:
             g = int(round(fill_gray * 255))
             fill_rgb = (g, g, g)
         self.draw.rectangle(
-            [x0, y0, x1, y1],
+            (x0, y0, x1, y1),
             fill=fill_rgb,
             outline=(0, 0, 0),
             width=max(1, int(round(line_width * self.scale))),
@@ -419,7 +419,6 @@ def _render_title_block(
     if layout.title_style == "strip_inline":
         y1 = box.y + 52.0
         y2 = box.y + 84.0
-        y3 = box.y + 108.0
         r.text(box.x + 12.0, y1, f"{l_dwg} {tb.drawing_number}", font_size=12.0, bold=True)
         r.text(box.x + 310.0, y1, f"{l_rev} {tb.revision}", font_size=11.5)
         r.text(box.x + 460.0, y1, f"{l_unit} {tb.unit}", font_size=11.5)
@@ -427,7 +426,6 @@ def _render_title_block(
         r.text(box.x + 780.0, y1, f"{l_std} {tb.standard}", font_size=11.5)
         r.line(box.x, box.y + 64.0, box.x + box.w, box.y + 64.0, line_width=0.8)
         r.text(box.x + 12.0, y2, tb.general_tolerance, font_size=10.5)
-        r.text(box.x + 12.0, y3, f"LAYOUT: {layout.name}", font_size=9.5)
     elif layout.title_style == "stacked_two_line":
         # Unseen layout L5: header labels on one row, values directly below!
         cols = [
@@ -449,7 +447,6 @@ def _render_title_block(
             r.text(cx, y_val, val, font_size=11.5, bold=(cx == cols[0]))
         r.line(box.x, box.y + 92.0, box.x + box.w, box.y + 92.0, line_width=0.8)
         r.text(box.x + 12.0, box.y + 118.0, tb.general_tolerance, font_size=10.5)
-        r.text(box.x + 12.0, box.y + 142.0, f"LAYOUT: {layout.name}", font_size=9.5)
     else:
         # kv_inline or abbrev_kv
         rows = [
