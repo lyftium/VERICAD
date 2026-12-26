@@ -35,6 +35,9 @@ jobs:
       - name: Run unit and Hypothesis property tests
         run: pytest -v
 
+      - name: Install pdftotext
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
+
       - name: Run cold-start repo & compiler verification
         run: |
           TMP_PROOF="$(mktemp -d)"
