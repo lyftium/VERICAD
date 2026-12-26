@@ -1,0 +1,638 @@
+{
+  "accuracy": 1.0,
+  "benchmark": "vericad-parametric-cad-verifier",
+  "by_category": {
+    "bad_schema": {
+      "codes_match": 2,
+      "detection_correct": 2,
+      "n": 2
+    },
+    "bounding_box": {
+      "codes_match": 3,
+      "detection_correct": 3,
+      "n": 3
+    },
+    "edge_clearance": {
+      "codes_match": 5,
+      "detection_correct": 5,
+      "n": 5
+    },
+    "extra_hole": {
+      "codes_match": 1,
+      "detection_correct": 1,
+      "n": 1
+    },
+    "hole_diameter": {
+      "codes_match": 1,
+      "detection_correct": 1,
+      "n": 1
+    },
+    "missing_hole": {
+      "codes_match": 2,
+      "detection_correct": 2,
+      "n": 2
+    },
+    "parse_error": {
+      "codes_match": 1,
+      "detection_correct": 1,
+      "n": 1
+    },
+    "valid": {
+      "codes_match": 10,
+      "detection_correct": 10,
+      "n": 10
+    },
+    "wall_thickness": {
+      "codes_match": 5,
+      "detection_correct": 5,
+      "n": 5
+    },
+    "wrong_units": {
+      "codes_match": 2,
+      "detection_correct": 2,
+      "n": 2
+    }
+  },
+  "cases": [
+    {
+      "case_id": "case_01",
+      "category": "valid",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [],
+      "expected_violation": false,
+      "family": "mounting_plate",
+      "mutation": null,
+      "predicted_violation": false,
+      "reported_codes": [],
+      "step_sha256": "15e5060a17d79834a6b9ce3c9b9a3264a0909693df9dc6325f6615a671e6aafd",
+      "verify_latency_ms": 6.483
+    },
+    {
+      "case_id": "case_02",
+      "category": "valid",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [],
+      "expected_violation": false,
+      "family": "mounting_plate",
+      "mutation": null,
+      "predicted_violation": false,
+      "reported_codes": [],
+      "step_sha256": "d9d790cb29f969b841d6fcfc1c9efcc6c5076c0411613f452de491273a1754d1",
+      "verify_latency_ms": 4.5774
+    },
+    {
+      "case_id": "case_03",
+      "category": "valid",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [],
+      "expected_violation": false,
+      "family": "mounting_plate",
+      "mutation": null,
+      "predicted_violation": false,
+      "reported_codes": [],
+      "step_sha256": "b206e65e1f4384f43a68750f161273cf0c891f75b7cdd878d5b28260aa0a697d",
+      "verify_latency_ms": 4.1741
+    },
+    {
+      "case_id": "case_04",
+      "category": "valid",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [],
+      "expected_violation": false,
+      "family": "mounting_plate",
+      "mutation": null,
+      "predicted_violation": false,
+      "reported_codes": [],
+      "step_sha256": "6c0d56f2fa9975eb35b244585498cbac397635359a9409edac5ce66558f94374",
+      "verify_latency_ms": 4.0782
+    },
+    {
+      "case_id": "case_05",
+      "category": "valid",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [],
+      "expected_violation": false,
+      "family": "l_bracket",
+      "mutation": null,
+      "predicted_violation": false,
+      "reported_codes": [],
+      "step_sha256": "619cb6e8bbf23c3bee882028535da9a31c47bf8f2f8a5faaf1d87ff02d2976f3",
+      "verify_latency_ms": 4.2271
+    },
+    {
+      "case_id": "case_06",
+      "category": "valid",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [],
+      "expected_violation": false,
+      "family": "l_bracket",
+      "mutation": null,
+      "predicted_violation": false,
+      "reported_codes": [],
+      "step_sha256": "e8d3b0ce52ced0d297cf715e8bea2ffdbd13b9523eaaea7feafc1ca6930a8721",
+      "verify_latency_ms": 4.2991
+    },
+    {
+      "case_id": "case_07",
+      "category": "valid",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [],
+      "expected_violation": false,
+      "family": "l_bracket",
+      "mutation": null,
+      "predicted_violation": false,
+      "reported_codes": [],
+      "step_sha256": "4e6cc0d98b00d448f3a5508315a99f78cdd86ab2304cb14294a36b7043e86466",
+      "verify_latency_ms": 4.3593
+    },
+    {
+      "case_id": "case_08",
+      "category": "valid",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [],
+      "expected_violation": false,
+      "family": "pocketed_block",
+      "mutation": null,
+      "predicted_violation": false,
+      "reported_codes": [],
+      "step_sha256": "193630a9304599985c14a6882fb13e89091253b8670fd4a9a8b4a63159460975",
+      "verify_latency_ms": 5.4052
+    },
+    {
+      "case_id": "case_09",
+      "category": "valid",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [],
+      "expected_violation": false,
+      "family": "pocketed_block",
+      "mutation": null,
+      "predicted_violation": false,
+      "reported_codes": [],
+      "step_sha256": "7cfe4a57594a87a6bc4d6dccd549c019413b7e0aa7bdff04d7007226f1fe02a9",
+      "verify_latency_ms": 5.1381
+    },
+    {
+      "case_id": "case_10",
+      "category": "valid",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [],
+      "expected_violation": false,
+      "family": "pocketed_block",
+      "mutation": null,
+      "predicted_violation": false,
+      "reported_codes": [],
+      "step_sha256": "6be02b132ef4bc175334663b809f7bcd0d22589885b04e640ca4a6e900c3cc70",
+      "verify_latency_ms": 5.2217
+    },
+    {
+      "case_id": "case_11",
+      "category": "wall_thickness",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [
+        "wall_thickness"
+      ],
+      "expected_violation": true,
+      "family": "mounting_plate",
+      "mutation": null,
+      "predicted_violation": true,
+      "reported_codes": [
+        "wall_thickness"
+      ],
+      "step_sha256": "d39b802f6123296fc854edcb7fe0045ebf95f2887883900f54523352a33eb2a2",
+      "verify_latency_ms": 3.8636
+    },
+    {
+      "case_id": "case_12",
+      "category": "wall_thickness",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [
+        "wall_thickness"
+      ],
+      "expected_violation": true,
+      "family": "l_bracket",
+      "mutation": null,
+      "predicted_violation": true,
+      "reported_codes": [
+        "wall_thickness"
+      ],
+      "step_sha256": "49b4982534e1b1159d463ec1e15019d01a14b3014f0f02924a478f03f8cb4ba4",
+      "verify_latency_ms": 4.0902
+    },
+    {
+      "case_id": "case_13",
+      "category": "wall_thickness",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [
+        "wall_thickness"
+      ],
+      "expected_violation": true,
+      "family": "pocketed_block",
+      "mutation": null,
+      "predicted_violation": true,
+      "reported_codes": [
+        "wall_thickness"
+      ],
+      "step_sha256": "263b75267ce1d5d75dbb618ccd447b5122c30b6088f705d218e11b38c194dec3",
+      "verify_latency_ms": 5.7624
+    },
+    {
+      "case_id": "case_14",
+      "category": "wall_thickness",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [
+        "wall_thickness"
+      ],
+      "expected_violation": true,
+      "family": "pocketed_block",
+      "mutation": null,
+      "predicted_violation": true,
+      "reported_codes": [
+        "wall_thickness"
+      ],
+      "step_sha256": "7f93c5820baa71835020a9bcd25245598bc601bb6504d7f5e6250685b940a695",
+      "verify_latency_ms": 5.3573
+    },
+    {
+      "case_id": "case_15",
+      "category": "wall_thickness",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [
+        "wall_thickness"
+      ],
+      "expected_violation": true,
+      "family": "mounting_plate",
+      "mutation": null,
+      "predicted_violation": true,
+      "reported_codes": [
+        "wall_thickness"
+      ],
+      "step_sha256": "8370078bb22a6d384ae130364bf3e63ebc6fb3c8274f6902df8924752a76480b",
+      "verify_latency_ms": 3.1601
+    },
+    {
+      "case_id": "case_16",
+      "category": "edge_clearance",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [
+        "edge_clearance"
+      ],
+      "expected_violation": true,
+      "family": "mounting_plate",
+      "mutation": null,
+      "predicted_violation": true,
+      "reported_codes": [
+        "edge_clearance"
+      ],
+      "step_sha256": "2b6d75e21b5e15b9fafa91adc589329bc9144b20397d24fcd1b59084cc2360e6",
+      "verify_latency_ms": 3.9959
+    },
+    {
+      "case_id": "case_17",
+      "category": "edge_clearance",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [
+        "edge_clearance"
+      ],
+      "expected_violation": true,
+      "family": "l_bracket",
+      "mutation": null,
+      "predicted_violation": true,
+      "reported_codes": [
+        "edge_clearance"
+      ],
+      "step_sha256": "7e0f6fdc4e484073fd7f490a281fd38d1e6c45cc52f6a3528e337b82c2072388",
+      "verify_latency_ms": 4.3421
+    },
+    {
+      "case_id": "case_18",
+      "category": "edge_clearance",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [
+        "edge_clearance"
+      ],
+      "expected_violation": true,
+      "family": "l_bracket",
+      "mutation": null,
+      "predicted_violation": true,
+      "reported_codes": [
+        "edge_clearance"
+      ],
+      "step_sha256": "8da9efc79747fe8e6e0f9c6c5c56cc264aded1d8336f71008646f61442de4354",
+      "verify_latency_ms": 4.2562
+    },
+    {
+      "case_id": "case_19",
+      "category": "edge_clearance",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [
+        "edge_clearance"
+      ],
+      "expected_violation": true,
+      "family": "pocketed_block",
+      "mutation": null,
+      "predicted_violation": true,
+      "reported_codes": [
+        "edge_clearance"
+      ],
+      "step_sha256": "e98f4d2b98a8e32896d3614e9159ac6b15f05b95fce14d44ce4400a43bf9cfe0",
+      "verify_latency_ms": 5.6958
+    },
+    {
+      "case_id": "case_20",
+      "category": "edge_clearance",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [
+        "edge_clearance"
+      ],
+      "expected_violation": true,
+      "family": "mounting_plate",
+      "mutation": null,
+      "predicted_violation": true,
+      "reported_codes": [
+        "edge_clearance"
+      ],
+      "step_sha256": "4c12d848a103e5626d8cd43fd0bd0eaea2d8670af75639bae06960267bb20996",
+      "verify_latency_ms": 4.4704
+    },
+    {
+      "case_id": "case_21",
+      "category": "bad_schema",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [
+        "bad_schema"
+      ],
+      "expected_violation": true,
+      "family": "mounting_plate",
+      "mutation": "bad_schema",
+      "predicted_violation": true,
+      "reported_codes": [
+        "bad_schema"
+      ],
+      "step_sha256": "e6b101bdee612efc308d8c2149694657fff8431a4d8339fd99aad8f3e3f91391",
+      "verify_latency_ms": 4.5703
+    },
+    {
+      "case_id": "case_22",
+      "category": "bad_schema",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [
+        "bad_schema"
+      ],
+      "expected_violation": true,
+      "family": "l_bracket",
+      "mutation": "bad_schema",
+      "predicted_violation": true,
+      "reported_codes": [
+        "bad_schema"
+      ],
+      "step_sha256": "7733c3158aba3ebd959cbcb7a58fc6c3d55a37e2c5f21540057e90f74f2ac14e",
+      "verify_latency_ms": 4.1013
+    },
+    {
+      "case_id": "case_23",
+      "category": "wrong_units",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [
+        "wrong_units"
+      ],
+      "expected_violation": true,
+      "family": "pocketed_block",
+      "mutation": "wrong_units_metre",
+      "predicted_violation": true,
+      "reported_codes": [
+        "wrong_units"
+      ],
+      "step_sha256": "2bb524874054c1845dfe398c1b8ad16e721c5c5f0f6efb59e2666c932e1465bd",
+      "verify_latency_ms": 5.6162
+    },
+    {
+      "case_id": "case_24",
+      "category": "wrong_units",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [
+        "wrong_units"
+      ],
+      "expected_violation": true,
+      "family": "mounting_plate",
+      "mutation": "wrong_units_inch",
+      "predicted_violation": true,
+      "reported_codes": [
+        "wrong_units"
+      ],
+      "step_sha256": "9c9671af065fe75c6e422a1b04d221c57ab26707758cb71ed1fe4e5b1dc5ff51",
+      "verify_latency_ms": 4.425
+    },
+    {
+      "case_id": "case_25",
+      "category": "missing_hole",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [
+        "missing_hole"
+      ],
+      "expected_violation": true,
+      "family": "mounting_plate",
+      "mutation": "missing_hole",
+      "predicted_violation": true,
+      "reported_codes": [
+        "missing_hole"
+      ],
+      "step_sha256": "c5da28f28686cf5df326f05337c7f1f257070fe3058fc0c82e374ef910d1c829",
+      "verify_latency_ms": 4.1967
+    },
+    {
+      "case_id": "case_26",
+      "category": "missing_hole",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [
+        "missing_hole"
+      ],
+      "expected_violation": true,
+      "family": "l_bracket",
+      "mutation": "missing_hole",
+      "predicted_violation": true,
+      "reported_codes": [
+        "missing_hole"
+      ],
+      "step_sha256": "2687ac37daa843c6b2354b5aca83e33a6964602b68b6cea2670cf93451ef8eb1",
+      "verify_latency_ms": 4.743
+    },
+    {
+      "case_id": "case_27",
+      "category": "extra_hole",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [
+        "edge_clearance",
+        "extra_hole"
+      ],
+      "expected_violation": true,
+      "family": "pocketed_block",
+      "mutation": "extra_hole",
+      "predicted_violation": true,
+      "reported_codes": [
+        "edge_clearance",
+        "extra_hole"
+      ],
+      "step_sha256": "2e6684b2f5aaa7e6b149cb57ced84537eef439cc99c1b03072a6cc9453251218",
+      "verify_latency_ms": 5.6229
+    },
+    {
+      "case_id": "case_28",
+      "category": "bounding_box",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [
+        "bbox_metadata_mismatch",
+        "bounding_box_mismatch",
+        "extra_hole",
+        "hole_position_mismatch",
+        "missing_hole",
+        "profile_mismatch"
+      ],
+      "expected_violation": true,
+      "family": "mounting_plate",
+      "mutation": "bbox_scale_x",
+      "predicted_violation": true,
+      "reported_codes": [
+        "bbox_metadata_mismatch",
+        "bounding_box_mismatch",
+        "extra_hole",
+        "hole_position_mismatch",
+        "missing_hole",
+        "profile_mismatch"
+      ],
+      "step_sha256": "a929453e794a141a035e8c4dba0b5c6edea98bb72b398950aa019e7112caf2f4",
+      "verify_latency_ms": 3.9317
+    },
+    {
+      "case_id": "case_29",
+      "category": "bounding_box",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [
+        "bbox_metadata_mismatch"
+      ],
+      "expected_violation": true,
+      "family": "l_bracket",
+      "mutation": "bbox_metadata",
+      "predicted_violation": true,
+      "reported_codes": [
+        "bbox_metadata_mismatch"
+      ],
+      "step_sha256": "b4f01d3f965aa89e4d7cef9236b76610acda4bd244c90c4854c9a82edf52f35d",
+      "verify_latency_ms": 4.3706
+    },
+    {
+      "case_id": "case_30",
+      "category": "bounding_box",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [
+        "bounding_box_mismatch"
+      ],
+      "expected_violation": true,
+      "family": "mounting_plate",
+      "mutation": null,
+      "predicted_violation": true,
+      "reported_codes": [
+        "bounding_box_mismatch"
+      ],
+      "step_sha256": "e2fa5ef6defcce321ca8262a47e721c9062abf7fcc2a2ba61a73e0233841ce06",
+      "verify_latency_ms": 4.7838
+    },
+    {
+      "case_id": "case_31",
+      "category": "parse_error",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [
+        "parse_error"
+      ],
+      "expected_violation": true,
+      "family": "pocketed_block",
+      "mutation": "truncated",
+      "predicted_violation": true,
+      "reported_codes": [
+        "parse_error"
+      ],
+      "step_sha256": "b19a359763f7c81a772abb8f6e41a44f27a6daad4f71ab5d99f4916b4c389700",
+      "verify_latency_ms": 0.6339
+    },
+    {
+      "case_id": "case_32",
+      "category": "hole_diameter",
+      "codes_match": true,
+      "detection_correct": true,
+      "expected_codes": [
+        "hole_diameter_mismatch"
+      ],
+      "expected_violation": true,
+      "family": "mounting_plate",
+      "mutation": "hole_diameter",
+      "predicted_violation": true,
+      "reported_codes": [
+        "hole_diameter_mismatch"
+      ],
+      "step_sha256": "e4d4878795ac347f58fb3336d5c58f7172ef0627cc4ba35619fe132328f81eeb",
+      "verify_latency_ms": 4.0229
+    }
+  ],
+  "confusion": {
+    "fn": 0,
+    "fp": 0,
+    "tn": 10,
+    "tp": 22
+  },
+  "dataset": "vericad-parametric-cad-synthetic-v1",
+  "dataset_kind": "synthetic",
+  "exact_code_match_count": 32,
+  "exact_code_match_rate": 1.0,
+  "latency_ms": {
+    "max": 6.483,
+    "mean": 4.4992,
+    "median": 4.3649,
+    "scope": "read STEP file from disk, parse, reconstruct, verify",
+    "total": 143.9755
+  },
+  "n": 32,
+  "n_valid": 10,
+  "n_violating": 22,
+  "positive_class": "case violates at least one requirement",
+  "precision": 1.0,
+  "recall": 1.0,
+  "runtime": {
+    "dependencies": "python standard library only",
+    "device": "cpu",
+    "implementation": "CPython",
+    "python": "3.13.5"
+  },
+  "seed": 20261225,
+  "split": "all",
+  "step_suite_sha256": "9d2c79878dc584c31c02f503e1755aaa415bb1254b40a9169d4ecec833d8743d"
+}

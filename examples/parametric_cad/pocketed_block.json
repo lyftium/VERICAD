@@ -1,0 +1,33 @@
+{
+  "part_id": "pocketed_block_2x_m5",
+  "kind": "pocketed_block",
+  "units": "mm",
+  "length_mm": 80,
+  "width_mm": 60,
+  "thickness_mm": 20,
+  "height_mm": 20,
+  "schema": "AP214",
+  "pocket": {
+    "x_min_mm": 15,
+    "y_min_mm": 15,
+    "x_max_mm": 65,
+    "y_max_mm": 45,
+    "depth_mm": 12
+  },
+  "holes": [
+    {
+      "x_mm": 7.5,
+      "y_mm": 7.5,
+      "diameter_mm": 5
+    },
+    {
+      "x_mm": 72.5,
+      "y_mm": 52.5,
+      "diameter_mm": 5
+    }
+  ],
+  "constraints": {
+    "min_wall_thickness_mm": 2,
+    "min_hole_edge_distance_mm": 2
+  }
+}
