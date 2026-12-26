@@ -13,7 +13,16 @@ authors = [{name = "lyftium"}]
 keywords = ["cad", "computer-vision", "yolo", "active-learning", "llm-finetuning", "asme"]
 
 [project.optional-dependencies]
+bench = [
+  "Pillow>=10.0.0",
+]
+bench-ocr = [
+  "Pillow>=10.0.0",
+  # Uses system 'tesseract' CLI via subprocess (apt-get install tesseract-ocr).
+]
 dev = [
+  "Pillow>=10.0.0",
+  "types-Pillow>=10.0.0",
   "pytest>=8.0",
   "hypothesis>=6.100",
   "mypy>=1.10",
@@ -32,3 +41,7 @@ testpaths = ["tests"]
 [tool.mypy]
 python_version = "3.10"
 strict = true
+
+[[tool.mypy.overrides]]
+module = ["PIL", "PIL.*"]
+ignore_missing_imports = true

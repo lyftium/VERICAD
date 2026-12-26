@@ -135,6 +135,18 @@ CI on this repository checks the compiler contract:
 
 ---
 
+## Drawing-to-structure benchmark (`vericad_bench`)
+
+A 100% synthetic, CPU-runnable benchmark with a deterministic verifier (`>=200` sheets, 4 train layout families + 2 unseen test layout families, deterministic PDF and Tesseract OCR baselines). See [`bench/drawing_structure/README.md`](bench/drawing_structure/README.md) and [`results/drawing_structure_summary.md`](results/drawing_structure_summary.md) for the full 240-sheet table (`seed=20261225`, CPU-only).
+
+```bash
+pip install -e ".[bench]"
+make bench-smoke   # 20-sheet CI subset (12 train + 8 unseen-layout test)
+make bench         # full 240-sheet CPU benchmark
+```
+
+---
+
 ## Contact
 
 `lyftium` · FR / EN · Paris  
