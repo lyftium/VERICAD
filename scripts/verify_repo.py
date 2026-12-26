@@ -15,22 +15,6 @@ from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-_BANNED_REGEX = re.compile(
-    "|".join(
-        [
-            "pie" + "rre",
-            "heg" + "elen",
-            "d745" + "001",
-            "d743" + "433",
-            "d885" + "001",
-            "ecne" + "ss1",
-            "fail-" + "closed",
-            "proprietary " + "aerospace rulebook",
-        ]
-    ),
-    re.IGNORECASE,
-)
-
 _SCAN_SUFFIXES = {".py", ".md", ".toml", ".yml", ".yaml", ".json", ".jsonl"}
 
 
@@ -97,17 +81,31 @@ def _check_docs_and_screenshots() -> dict[str, Any]:
 
 
 def _check_privacy() -> dict[str, Any]:
-    hits: list[str] = []
+    """Privacy check delegated to the hash-based clean-room gate (working tree).
+
+    The gate stores markers only as salted hashes, so this verifier no longer
+    carries any identifier list. Output lists paths and opaque marker ids only.
+    """
+    import subprocess
+    import sys
+
+    gate = Path(__file__).resolve().parent / "clean_room_gate.py"
+    proc = subprocess.run(
+        [sys.executable, str(gate), "--repo", str(REPO_ROOT)],
+        capture_output=True,
+        text=True,
+    )
+    hits = [line for line in proc.stdout.splitlines() if line.startswith("FAIL ")]
+    # Editorial rule kept from the previous verifier (not a confidential marker).
     for path in sorted(REPO_ROOT.rglob("*")):
-        if not path.is_file() or path.suffix.lower() not in _SCAN_SUFFIXES:
-            continue
-        if ".git" in path.parts or ".pytest_cache" in path.parts:
-            continue
-        text = path.read_text(encoding="utf-8", errors="ignore")
-        match = _BANNED_REGEX.search(text)
-        if match:
-            hits.append(f"{path.relative_to(REPO_ROOT)} ({match.group(0)})")
-    return {"ok": not hits, "matches": hits}
+        if path.is_file() and ".git" not in path.parts and path.suffix.lower() in {
+            ".html", ".md", ".txt", ".xml", ".yml", ".yaml", ".py", ".toml", ".json", ".jsonl", ".svg",
+        }:
+            if "fail-" + "closed" in path.read_text(encoding="utf-8", errors="ignore").lower():
+                hits.append(f"{path.relative_to(REPO_ROOT)} (editorial rule)")
+    if proc.returncode not in (0, 1):
+        hits.append(f"clean-room gate error (exit {proc.returncode})")
+    return {"ok": proc.returncode == 0 and not hits, "matches": hits}
 
 
 def _run_compiler_e2e() -> dict[str, Any]:
