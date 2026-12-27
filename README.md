@@ -6,7 +6,7 @@
 
 **Can an engineer verify what the model read?** I built a workbench that shows where a reading came from and lets the reviewer reject a misplaced highlight. The public Python tools turn those decisions into training data.
 
-**[Explore the interactive NASA drawing](https://lyftium.github.io/vericad.html)** · [Deterministic verification layers](https://lyftium.github.io/vericad.html#checks-explorer) · [Run the public compiler](#open-source-compiler) · [Architecture](docs/CAD_AI_ARCHITECTURE.md) · [Portfolio](https://lyftium.github.io)
+**[Explore the interactive NASA drawing](https://lyftium.github.io/vericad.html)** · [Deterministic verification layers](https://lyftium.github.io/vericad.html#checks-explorer) · [Run the public compiler](#open-source-compiler) · [Architecture](docs/CAD_AI_ARCHITECTURE.md) · [Website](https://lyftium.github.io)
 
 [![A proposed region on an exploded mechanism and its source crop](docs/screenshots/02-annotated-drawing.png)](https://lyftium.github.io/vericad.html#interface)
 
@@ -77,11 +77,17 @@ On PDF page 92 the local run linked 14 parts list rows to 19 numbered labels. Fi
 
 ### 4. STEP geometry inspection
 
-I used the independent NIST CTC-02 model to exercise the 3D viewer. These two captures show the same housing. The NASA sheet describes a different assembly, so these examples do not establish a 2D to 3D match.
+I used the independent NIST CTC-02 model to exercise the 3D viewer. These two captures show the same housing in Dark Precision Mode. The NASA sheet describes a different assembly, so these examples do not establish a 2D to 3D match.
 
 ![SolidCraft B-Rep Studio inside VERICAD](docs/screenshots/04-engineering-3d-suite.png)
 
 [Inspect the wireframe, diameter markers and overall dimensions](docs/screenshots/06-geometry.png)
+
+### 4b. GD&T review & CATIA V5 `.CATScript` drafting audit
+
+The same Step 3 workspace groups deterministic ASME Y14.5-2018 GD&T / 2D↔3D STEP binding review alongside the CATIA V5 Drafter Assistant, flagging `DimFake` overrides, stale views, and datum mismatches while keeping `human_verified=false`.
+
+![Unified Aero ML GD&T review and CATIA V5 Drafter Assistant in VERICAD Dark Precision Mode](docs/screenshots/08-aero-ml-catia.png)
 
 ### 5. Export and training packs
 
@@ -175,4 +181,4 @@ PYTHONPATH=src pytest -v tests/test_vericad_checks.py
 ## Contact
 
 `lyftium` · FR / EN · Paris  
-[contact@lyftium.com](mailto:contact@lyftium.com) · [Portfolio](https://lyftium.github.io) · [GitHub](https://github.com/lyftium) · [Product walkthrough](https://lyftium.github.io/vericad.html)
+[contact@lyftium.com](mailto:contact@lyftium.com) · [Website](https://lyftium.github.io) · [GitHub](https://github.com/lyftium) · [Product walkthrough](https://lyftium.github.io/vericad.html)
