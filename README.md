@@ -2,15 +2,15 @@
   <img src="docs/vericad-logo.svg" alt="VERICAD" width="380" height="80" />
 </p>
 
-# VERICAD | Computer vision for aerospace drawing review
+# VERICAD | Aerospace CAD & drawing studio
 
-**Can an engineer verify what the model read?** I built a workbench that shows where a reading came from and lets the reviewer reject a misplaced highlight. The public Python tools turn those decisions into training data.
+**Turn engineering drawings, BOMs, and STEP assemblies into release-ready checks, CATIA V5 `.CATScript` macros, and AS9102 Form 3 packages — 100% locally.**
 
-**[Explore the interactive NASA drawing](https://lyftium.github.io/vericad.html)** · [Deterministic verification layers](https://lyftium.github.io/vericad.html#checks-explorer) · [Run the public compiler](#open-source-compiler) · [Architecture](docs/CAD_AI_ARCHITECTURE.md) · [Website](https://lyftium.github.io)
+**[Launch the live browser CAD studio](https://lyftium.github.io/demos/vericad/index.html)** · [Explore VERICAD](https://lyftium.github.io/vericad.html) · [Run the dataset compiler](#open-source-compiler) · [Architecture](docs/CAD_AI_ARCHITECTURE.md) · [Website](https://lyftium.github.io)
 
-[![A proposed region on an exploded mechanism and its source crop](docs/screenshots/02-annotated-drawing.png)](https://lyftium.github.io/vericad.html#interface)
+[![Unified Aero ML GD&T review and CATIA V5 Drafter Assistant in VERICAD Dark Precision Mode](docs/screenshots/08-aero-ml-catia.png)](https://lyftium.github.io/vericad.html#aero-ml)
 
-*English interface, local run on a detail from NASA GSFC Figure 24. The orange box is an estimated location awaiting review.*
+*Dark Precision workbench running live ASME Y14.5 GD&T + 2D↔3D STEP feature matching alongside CATIA V5 `.CATScript` drafting audit and macro generation.*
 
 ## Parametric CAD generator and STEP geometry verifier
 
