@@ -159,6 +159,19 @@ make bench         # full 240-sheet CPU benchmark
 
 ---
 
+## Deterministic GD&T & Delta-FAI checks (`vericad_checks`)
+
+Pure-Python (stdlib-only, `mypy --strict`) reference checks published directly in [`src/vericad_checks/`](src/vericad_checks/) with unit and Hypothesis property tests in [`tests/test_vericad_checks.py`](tests/test_vericad_checks.py):
+
+- **`validate_fcf`** — ASME Y14.5-2018 Feature Control Frame syntax, positive tolerance, form-control datum rejection, and declared-datum validation (`human_verified = False`, `recommendation_only = True`).
+- **`diff_characteristic_ledgers` / `build_partial_form3`** — AS9102-style Delta-FAI ledger diffing preserving unchanged balloon IDs and exporting partial Form 3 CSV scaffolds with `actual = None` and `as9102_complete = False`.
+
+```bash
+PYTHONPATH=src pytest -v tests/test_vericad_checks.py
+```
+
+---
+
 ## Contact
 
 `lyftium` · FR / EN · Paris  
