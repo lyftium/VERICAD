@@ -6,7 +6,7 @@
 
 **Can an engineer verify what the model read?** I built a workbench that shows where a reading came from and lets the reviewer reject a misplaced highlight. The public Python tools turn those decisions into training data.
 
-**[Explore the interactive NASA drawing](https://lyftium.github.io/vericad.html)** · [Run the public compiler](#open-source-compiler) · [Architecture](docs/CAD_AI_ARCHITECTURE.md) · [Portfolio](https://lyftium.github.io)
+**[Explore the interactive NASA drawing](https://lyftium.github.io/vericad.html)** · [Deterministic verification layers](https://lyftium.github.io/vericad.html#checks-explorer) · [Run the public compiler](#open-source-compiler) · [Architecture](docs/CAD_AI_ARCHITECTURE.md) · [Portfolio](https://lyftium.github.io)
 
 [![A proposed region on an exploded mechanism and its source crop](docs/screenshots/02-annotated-drawing.png)](https://lyftium.github.io/vericad.html#interface)
 
@@ -30,6 +30,8 @@ I built VERICAD to help engineers check complex assemblies before submitting a d
 |---|---|
 | Small text and symbols on dense drawings | Use PDF text and geometry where available, then object detection and OCR for image regions. |
 | A part appears in more than one view | Link callouts to the bill of materials (BOM). Check quantity and revision separately against CATIA V5 and SmarTeam exports. |
+| GD&T frames and 2D↔3D mismatches | Validate ASME Y14.5-2018 Feature Control Frame syntax and declared datums deterministically alongside unit-aware 2D-to-STEP tolerance reconciliation (`human_verified = false`, CAD never auto-edited). |
+| Revision-to-revision AS9102 changes | Diff characteristic ledgers across revisions while preserving unchanged balloon IDs to scope a partial Form 3 scaffold (`PRE-PROD`, actuals null). |
 | A reviewer rejects a proposed location | Preserve the rejection as a hard negative and group pages by source document before splitting training data. |
 
 **Public scope.** This repository contains the Python dataset compiler, a reproducible drawing example, evaluation records and screenshots. The full workbench, model weights and CAD connectors remain private. Engineers retain approval authority.
