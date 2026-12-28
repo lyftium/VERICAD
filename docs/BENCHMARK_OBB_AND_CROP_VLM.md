@@ -4,10 +4,10 @@ Controlled, zero-leakage Kaggle **Tesla T4** evaluation of a two-stage engineeri
 
 - **Stage 1 (Rotated Localization):** `yolo11n-obb.pt` (YOLOv11-OBB) on 360 synthetic rotated drawing sheets (`0°`, `90°`, `±45°`; classes: `gdt_fcf`, `dimension`, `ref_bubble`).
   - Raw receipt: [`results/yolo11_obb_synthetic_t4.json`](../results/yolo11_obb_synthetic_t4.json)
-- **Stage 2 (Degraded Crop Reading):** `tesseract-ocr (default eng)` baseline vs. fine-tuned `microsoft/trocr-base-printed` (6 epochs, `112.25 s` on Tesla T4) on 90 held-out low-DPI blurred synthetic crops.
-  - Raw receipt: [`results/stage2_crop_vlm_vs_tesseract_t4.json`](../results/stage2_crop_vlm_vs_tesseract_t4.json)
+- **Stage 2 (Degraded Crop Reading & Constrained Decoding Ablation):** `tesseract-ocr (default eng)` vs. fine-tuned `microsoft/trocr-base-printed` (whole-crop and compartment cell-split + ASME Y14.5 CFG logit mask) on 90 held-out low-DPI blurred synthetic crops.
+  - Raw receipt (v4, seeded): [`results/stage2_crop_vlm_vs_tesseract_t4.json`](../results/stage2_crop_vlm_vs_tesseract_t4.json)
 
-> **Scope & Domain-Transfer Limit (`synthetic_only: true`):** Both runs use programmatically generated synthetic sheets and degraded crops with SHA-256 split-leakage verification (`zero_leakage: true`). These numbers **do not** measure performance on real scanned A0 aerospace drawings, overlapping leader lines, handwritten markups, or non-standard title blocks.
+> **Scope, Saturation & Domain-Transfer Limit (`synthetic_only: true`):** Both runs use programmatically generated synthetic sheets and degraded crops with SHA-256 split-leakage verification (`zero_leakage: true`). On the v4 seeded run, **both TrOCR arms saturate at 100.0% EM on this 5-template synthetic distribution** — proving why default Tesseract fails (`20.0%` EM, `0%` `±`, `15.4%` leading-`.`) and surfacing a real byte-level BPE logit-mask bug (below), **not** predicting accuracy on real scanned A0 aerospace drawings with overlapping leader lines, arbitrary fonts, or handwritten markups.
 
 ---
 
@@ -26,23 +26,36 @@ Controlled, zero-leakage Kaggle **Tesla T4** evaluation of a two-stage engineeri
 
 ---
 
-## Stage 2 — Degraded Crop Reading (`Tesseract` vs. Fine-Tuned `TrOCR`, Tesla T4)
+## Stage 2 — Degraded Crop Reading (Tesla T4, `manifest_sha256: db6039ebdd0b30738089bcd8f6c8d19523891a3a4f2c887cfd412b43567903d1`)
 
-Dataset split: `360` train / `60` val / `90` test (`zero_leakage: true`, manifest SHA-256: `db6039ebdd0b30738089bcd8f6c8d19523891a3a4f2c887cfd412b43567903d1`).
+Dataset split: `360` train / `60` val / `90` test (`zero_leakage: true`, 30 crops per category).
 
-| Metric (`n = 90` held-out crops) | `tesseract-ocr (default eng)` | Fine-tuned `microsoft/trocr-base-printed` |
-|---|---:|---:|
-| Overall Exact Match | `0.2000` (20.0%) | **`0.8333` (83.3%)** |
-| Overall CER (lower is better) | `0.2676` | **`0.0823`** |
-| `±` Symbol Recall | `0.0000` (0.0%) | **`1.0000` (100.0%)** |
-| Leading-`.` Decimal Recall | `0.1538` (15.4%) | **`1.0000` (100.0%)** |
-| Bubble `B→E` Confusion Rate | `0.0000` | `0.0000` |
-| `dim_pm_dot` (`n = 30`) | `0.0000` EM · `0.1788` CER | **`0.9333` EM · `0.0230` CER** |
-| `gdt_fcf` (`n = 30`) | `0.1000` EM · `0.2475` CER | **`0.5667` EM · `0.2238` CER** |
-| `ref_bubble` (`n = 30`) | `0.5000` EM · `0.3766` CER | **`1.0000` EM · `0.0000` CER** |
-| Median Latency / Crop | **`108.86 ms`** (CPU) | `200.23 ms` (T4 GPU `generate`) |
+### Verified v4 Seeded Comparison (`seed=42`, latest receipt)
 
-### Key Engineering Takeaway
-- Default Tesseract dropped **100% of `±` symbols** and **84.6% of leading decimals** (e.g. `.750`), confirming why generic OCR fails on scanned tolerances.
-- Fine-tuning a compact encoder-decoder (`microsoft/trocr-base-printed`) lifted overall exact match from **20.0% to 83.3%** and restored **100% recall** on `±` and leading decimals in under 2 minutes of T4 training (`112.25 s`).
-- Pipe-delimited GD&T frames (`gdt_fcf`) remained the hardest class at **`56.7%` EM (`0.2238` CER)**, reinforcing why deterministic syntax/datum validation (`vericad_checks.gdt_fcf`) and human engineering review remain mandatory.
+| Metric (`n = 90` held-out crops) | `tesseract-ocr (default eng)` | Fine-tuned `trocr-base-printed` (whole-crop) | Fine-tuned `trocr-base-printed` (cell-split + ASME Y14.5 CFG) |
+|---|---:|---:|---:|
+| Overall Exact Match | `0.2000` (20.0%) | **`1.0000` (100.0%)** | **`1.0000` (100.0%)** |
+| Overall CER (lower is better) | `0.2676` | **`0.0000`** | **`0.0000`** |
+| `±` Symbol Recall | `0.0000` (0.0%) | **`1.0000` (100.0%)** | **`1.0000` (100.0%)** |
+| Leading-`.` Decimal Recall | `0.1538` (15.4%) | **`1.0000` (100.0%)** | **`1.0000` (100.0%)** |
+| Bubble `B→E` Confusion Rate | `0.0000` | `0.0000` | `0.0000` |
+| `dim_pm_dot` (`n = 30`) | `0.0000` EM · `0.1788` CER | **`1.0000` EM · `0.0000` CER** | **`1.0000` EM · `0.0000` CER** |
+| `gdt_fcf` (`n = 30`) | `0.1000` EM · `0.2475` CER | **`1.0000` EM · `0.0000` CER** | **`1.0000` EM · `0.0000` CER** |
+| `ref_bubble` (`n = 30`) | `0.5000` EM · `0.3766` CER | **`1.0000` EM · `0.0000` CER** | **`1.0000` EM · `0.0000` CER** |
+| Train time (6 epochs, T4) | — | `113.38 s` | `211.40 s` (`457` FCF cells, `100%` split rate) |
+| Median Latency / Crop | **`114.25 ms`** (CPU) | `184.30 ms` (T4 GPU `generate`) | `203.85 ms` (T4 GPU `generate`) |
+
+### Multi-Run Variance & Byte-Level BPE `Ø` Constrained-Decoding Finding (v2 → v3 → v4)
+
+All three runs evaluated the exact same dataset manifest (`db6039ebdd0b30738089bcd8f6c8d19523891a3a4f2c887cfd412b43567903d1`):
+
+| Run | Whole-crop `trocr-base-printed` EM (`gdt_fcf` EM) | Cell-split + ASME Y14.5 CFG EM (`gdt_fcf` EM / CER) | What Changed |
+|---|---:|---:|---|
+| v2 (unseeded) | `83.3%` (`56.7%`) | — | Initial T4 baseline (`112.25 s`) |
+| v3 (unseeded) | `98.9%` (`100.0%`) | `77.8%` (**`36.7%` / `0.0242`**) | Added FCF compartment splitting + naive character-level token allowlist |
+| v4 (`seed=42`) | **`100.0%` (`100.0%`)** | **`100.0%` (`100.0%` / `0.0000`)** | Unioned `tokenizer.encode(sample)` byte-level BPE sub-tokens for `Ø` + fixed training seed |
+
+### Key Engineering Takeaways
+1. **Default Tesseract drops critical symbols:** `0.0%` `±` recall, `15.4%` leading-decimal recall (e.g. `.750`), `Ø49.04 ±0.20 → 49.04 +0.20`, and empty outputs on `ref_bubble` crops (`LBL .43 REF → ""`).
+2. **Naive character-filtered logit masks break multi-byte UTF-8 glyphs:** TrOCR uses a byte-level BPE tokenizer that splits `Ø` into multiple byte tokens whose individual decoded strings are not `"Ø"`. Filtering vocabulary pieces strictly against `set("Ø0123456789.")` blocked `Ø` in v3 (`36.7%` `gdt_fcf` EM despite `0.0242` CER). Unioning encoded sub-token IDs restored `gdt_fcf` to `100.0%` EM in v4.
+3. **Synthetic saturation means real scans are the next gate:** Reaching `100.0%` on a 5-template synthetic benchmark indicates benchmark saturation, not production perfection. Deterministic datum/GD&T validation (`vericad_checks.gdt_fcf`), QIF 3.0 / AP242 semantic checks (`vericad_checks.qif_export`, `vericad_checks.ap242_pmi`), and human engineering review remain mandatory.

@@ -1,5 +1,5 @@
 {
-  "schema": "vericad.stage2_crop_eval_receipt.v1",
+  "schema": "vericad.stage2_crop_eval_receipt.v2",
   "cuda_available": true,
   "cuda_name": "Tesla T4",
   "synth_info": {
@@ -18,7 +18,49 @@
     "pm_symbol_recall": 0.0,
     "leading_dot_recall": 0.1538,
     "bubble_b_confusion_rate": 0.0,
-    "median_latency_ms": 108.86,
+    "median_latency_ms": 114.25,
+    "errors_sample": [
+      {
+        "category": "dim_pm_dot",
+        "gold": "\u00d849.04 \u00b10.20",
+        "pred": "49.04 +0.20"
+      },
+      {
+        "category": "gdt_fcf",
+        "gold": "| POS | \u00d80.03 | A | B |",
+        "pred": "| POS | 20.03|A|B|"
+      },
+      {
+        "category": "ref_bubble",
+        "gold": "LBL .43 REF",
+        "pred": ""
+      },
+      {
+        "category": "dim_pm_dot",
+        "gold": "\u00d814.30 \u00b10.02",
+        "pred": "14.30 20.02"
+      },
+      {
+        "category": "gdt_fcf",
+        "gold": "| POS | \u00d80.25 | A(M) | B | C |",
+        "pred": "[POS | 80.25 | A(M) |B} C|"
+      },
+      {
+        "category": "ref_bubble",
+        "gold": "STA 209.87 REF",
+        "pred": ""
+      },
+      {
+        "category": "dim_pm_dot",
+        "gold": "\u00d814.68 \u00b10.05",
+        "pred": "@14.68 0.05"
+      },
+      {
+        "category": "gdt_fcf",
+        "gold": "| PARA | 0.20 | A | B |",
+        "pred": "| PARA| 0.20 |A|B|"
+      }
+    ],
     "per_category": {
       "dim_pm_dot": {
         "n": 30,
@@ -41,22 +83,23 @@
   },
   "finetuned_model": {
     "n": 90,
-    "exact_match": 0.8333,
-    "cer": 0.0823,
+    "exact_match": 1.0,
+    "cer": 0.0,
     "pm_symbol_recall": 1.0,
     "leading_dot_recall": 1.0,
     "bubble_b_confusion_rate": 0.0,
-    "median_latency_ms": 200.23,
+    "median_latency_ms": 184.3,
+    "errors_sample": [],
     "per_category": {
       "dim_pm_dot": {
         "n": 30,
-        "exact_match": 0.9333,
-        "cer": 0.023
+        "exact_match": 1.0,
+        "cer": 0.0
       },
       "gdt_fcf": {
         "n": 30,
-        "exact_match": 0.5667,
-        "cer": 0.2238
+        "exact_match": 1.0,
+        "cer": 0.0
       },
       "ref_bubble": {
         "n": 30,
@@ -66,7 +109,40 @@
     },
     "model_id": "microsoft/trocr-base-printed",
     "epochs": 6,
-    "train_seconds": 112.25
+    "train_seconds": 113.38
+  },
+  "finetuned_cell_split_cfg": {
+    "n": 90,
+    "exact_match": 1.0,
+    "cer": 0.0,
+    "pm_symbol_recall": 1.0,
+    "leading_dot_recall": 1.0,
+    "bubble_b_confusion_rate": 0.0,
+    "median_latency_ms": 203.85,
+    "errors_sample": [],
+    "per_category": {
+      "dim_pm_dot": {
+        "n": 30,
+        "exact_match": 1.0,
+        "cer": 0.0
+      },
+      "gdt_fcf": {
+        "n": 30,
+        "exact_match": 1.0,
+        "cer": 0.0
+      },
+      "ref_bubble": {
+        "n": 30,
+        "exact_match": 1.0,
+        "cer": 0.0
+      }
+    },
+    "model_id": "microsoft/trocr-base-printed (cell-split + ASME Y14.5 CFG)",
+    "epochs": 6,
+    "train_seconds": 211.4,
+    "fcf_train_cells": 457,
+    "fcf_train_fallback_whole": 0,
+    "fcf_test_split_rate": 1.0
   },
   "synthetic_only": true,
   "note": "Evaluated on degraded synthetic low-DPI crops only; real scanned A0 drawings require real annotated hard negatives."
