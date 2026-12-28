@@ -30,11 +30,11 @@ I built VERICAD to help engineers check complex assemblies before submitting a d
 |---|---|
 | Small text and symbols on dense drawings | Use PDF text and geometry where available, then object detection and OCR for image regions. |
 | A part appears in more than one view | Link callouts to the bill of materials (BOM). Check quantity and revision separately against CATIA V5 and SmarTeam exports. |
-| GD&T frames and 2D↔3D mismatches | Validate ASME Y14.5-2018 Feature Control Frame syntax and declared datums deterministically (`vericad_checks.gdt_fcf`), parse ISO 10303-242 STEP AP242 semantic PMI (`vericad_checks.ap242_pmi`), and reconcile unit-aware 2D-to-STEP tolerances (`human_verified = false`, CAD never auto-edited). |
-| Revision-to-revision AS9102 changes | Diff characteristic ledgers across revisions while preserving unchanged balloon IDs to scope a partial Form 3 scaffold (`PRE-PROD`, actuals null). |
+| GD&T frames and 2D↔3D mismatches | Validate ASME Y14.5-2018 Feature Control Frame syntax and declared datums deterministically (`vericad_checks.gdt_fcf`), parse ISO 10303-242 STEP AP242 semantic PMI (`vericad_checks.ap242_pmi`), export/parse ISO 23952 QIF 3.0 XML (`vericad_checks.qif_export`), audit ASCII DXF `DimFake` & `TOLERANCE` FCFs (`vericad_checks.dxf_audit`), and run 1D WC/RSS/Bender/Cp/Cpk/Monte Carlo tolerance stack-ups (`vericad_checks.stackup`) (`human_verified = false`, CAD never auto-edited). |
+| Revision-to-revision AS9102 changes | Diff characteristic ledgers across revisions while preserving unchanged balloon IDs to scope a partial Form 3 scaffold (`PRE-PROD`, actuals null) via `vericad_checks.delta_fai`. |
 | A reviewer rejects a proposed location | Preserve the rejection as a hard negative and group pages by source document before splitting training data. |
 
-**Public scope.** This repository contains the Python dataset compiler, a reproducible drawing example, evaluation records and screenshots. The full workbench, model weights and CAD connectors remain private. Engineers retain approval authority.
+**Public scope.** This repository contains the Python dataset compiler, the 6 pure-Python `vericad_checks` modules (`gdt_fcf`, `ap242_pmi`, `qif_export`, `dxf_audit`, `delta_fai`, `stackup`), the live [5-workflow browser CAD studio](https://lyftium.github.io/demos/vericad/index.html), a reproducible drawing example, evaluation records, and screenshots. The full workbench, model weights, and CAD connectors remain private. Engineers retain approval authority.
 
 ## Reproduce the example
 

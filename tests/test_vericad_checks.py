@@ -5,6 +5,7 @@ from __future__ import annotations
 from hypothesis import given, strategies as st
 
 from vericad_checks import (
+    analyze_stackup_1d,
     audit_dxf_text,
     build_partial_form3,
     decode_dxf_gdt_string,
@@ -271,3 +272,41 @@ def test_audit_dxf_text_detects_dimfake_and_gdt_undeclared_datum() -> None:
     assert res["recommendation_only"] is True
     codes = {f["code"] for f in res["findings"]}
     assert codes == {"DXF_FAKE_DIM", "DXF_GDT_ISSUE"}
+
+
+def test_analyze_stackup_1d_known_gap_and_sensitivity() -> None:
+    import math
+
+    res = analyze_stackup_1d(
+        [
+            {"name": "Housing", "sign": 1, "nominal": 50.0, "tol_plus": 0.2, "tol_minus": 0.1},
+            {"name": "Spacer", "sign": -1, "nominal": 24.5, "tol_plus": 0.05, "tol_minus": 0.05},
+            {"name": "Bracket", "sign": -1, "nominal": 25.0, "tol_plus": 0.1, "tol_minus": 0.1},
+        ],
+        spec_min=0.10,
+        spec_max=0.90,
+        n_mc=5000,
+        seed=42,
+    )
+    # Housing center=50.05, half=0.15; Spacer half=0.05; Bracket half=0.10
+    assert math.isclose(res["mean"], 0.55, abs_tol=1e-6)
+    assert math.isclose(res["wc_half_tol"], 0.30, abs_tol=1e-6)
+    assert math.isclose(res["rss_half_tol"], math.sqrt(0.15**2 + 0.05**2 + 0.10**2), abs_tol=1e-5)
+    assert math.isclose(res["bender_half_tol"], 1.5 * res["rss_half_tol"], abs_tol=1e-5)
+    assert res["wc_in_spec"] is True
+    assert res["rss_in_spec"] is True
+    assert res["cp"] is not None and res["cpk"] is not None
+    assert res["contributors"][0]["name"] == "Housing"
+    assert math.isclose(sum(c["variance_share_pct"] for c in res["contributors"]), 100.0, abs_tol=0.1)
+    assert res["human_verified"] is False
+    assert res["recommendation_only"] is True
+
+
+@given(
+    tols=st.lists(st.floats(min_value=0.01, max_value=2.0, allow_nan=False, allow_infinity=False), min_size=1, max_size=8)
+)
+def test_property_stackup_wc_dominates_rss(tols: list[float]) -> None:
+    contribs = [{"name": f"c{i}", "sign": 1 if i % 2 == 0 else -1, "nominal": 10.0, "tol_plus": t, "tol_minus": t} for i, t in enumerate(tols)]
+    res = analyze_stackup_1d(contribs, n_mc=50, seed=7)
+    assert res["wc_half_tol"] + 1e-6 >= res["rss_half_tol"]
+    assert abs(sum(c["variance_share_pct"] for c in res["contributors"]) - 100.0) < 0.25

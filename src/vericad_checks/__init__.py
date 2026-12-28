@@ -7,8 +7,10 @@ from vericad_checks.delta_fai import build_partial_form3, diff_characteristic_le
 from vericad_checks.dxf_audit import audit_dxf_text, decode_dxf_gdt_string
 from vericad_checks.gdt_fcf import validate_fcf
 from vericad_checks.qif_export import deterministic_qpid, export_ap242_to_qif3, parse_qif3_results
+from vericad_checks.stackup import analyze_stackup_1d
 
 __all__ = [
+    "analyze_stackup_1d",
     "audit_dxf_text",
     "build_partial_form3",
     "decode_dxf_gdt_string",
