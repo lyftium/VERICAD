@@ -4,7 +4,15 @@ from __future__ import annotations
 
 from hypothesis import given, strategies as st
 
-from vericad_checks import build_partial_form3, diff_characteristic_ledgers, extract_ap242_pmi, validate_fcf
+from vericad_checks import (
+    build_partial_form3,
+    deterministic_qpid,
+    diff_characteristic_ledgers,
+    export_ap242_to_qif3,
+    extract_ap242_pmi,
+    parse_qif3_results,
+    validate_fcf,
+)
 
 
 def test_validate_fcf_accepts_valid_position_frame() -> None:
@@ -165,3 +173,70 @@ END-ISO-10303-21;
     assert res["geometric_tolerances"] == []
     assert res["dimensional_sizes"] == []
     assert res["findings"] == []
+
+
+def test_export_ap242_to_qif3_and_parse_results_roundtrip() -> None:
+    import xml.etree.ElementTree as ET
+
+    step_text = """ISO-10303-21;
+HEADER;
+FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 1 1 4 }'));
+ENDSEC;
+DATA;
+#10 = (LENGTH_UNIT()NAMED_UNIT(*)SI_UNIT(.MILLI.,.METRE.));
+#11 = LENGTH_MEASURE_WITH_UNIT(LENGTH_MEASURE(0.2),#10);
+#20 = DATUM_FEATURE('A',$,#100,.T.);
+#21 = DATUM_FEATURE('B',$,#101,.T.);
+#30 = DATUM_SYSTEM('AB',$,$,(#20,#21));
+#40 = POSITION_TOLERANCE('Hole Pos',$,#11,#103,#30);
+#50 = DIMENSIONAL_SIZE(#105,'Dia 6.0');
+ENDSEC;
+END-ISO-10303-21;
+"""
+    pmi = extract_ap242_pmi(step_text)
+    xml_a = export_ap242_to_qif3(pmi, part_name="BRACKET-101", revision="B", unit="mm")
+    xml_b = export_ap242_to_qif3(pmi, part_name="BRACKET-101", revision="B", unit="mm")
+    assert xml_a == xml_b
+    assert deterministic_qpid("BRACKET-101:B:AP242") in xml_a
+    assert 'versionQIF="3.0.0"' in xml_a
+    assert "http://qifstandards.org/xsd/qif3" in xml_a
+
+    root = ET.fromstring(xml_a)
+    local_tags = [elem.tag.split("}", 1)[-1] for elem in root.iter()]
+    assert local_tags.count("DatumDefinition") == 2
+    assert local_tags.count("CharacteristicItem") == 2
+    assert "DatumReferenceFrame" in local_tags
+    assert "PositionCharacteristicDefinition" in local_tags
+    assert "LinearCharacteristicDefinition" in local_tags
+
+    qif_results_xml = """<?xml version="1.0" encoding="UTF-8"?>
+<QIFDocument xmlns="http://qifstandards.org/xsd/qif3" versionQIF="3.0.0">
+  <MeasurementResultsSet n="1">
+    <MeasurementResults id="10">
+      <MeasuredCharacteristics>
+        <CharacteristicActual id="11">
+          <CharacteristicItemId>7</CharacteristicItemId>
+          <Name>Hole Pos</Name>
+          <Value>0.14</Value>
+          <Status><CharacteristicStatusEnum>PASS</CharacteristicStatusEnum></Status>
+        </CharacteristicActual>
+        <LinearCharacteristicActual id="12">
+          <CharacteristicItemId>9</CharacteristicItemId>
+          <Name>Dia 6.0</Name>
+          <Value>6.28</Value>
+          <Status><CharacteristicStatusEnum>FAIL</CharacteristicStatusEnum></Status>
+        </LinearCharacteristicActual>
+      </MeasuredCharacteristics>
+    </MeasurementResults>
+  </MeasurementResultsSet>
+</QIFDocument>
+"""
+    summary = parse_qif3_results(qif_results_xml)
+    assert summary["n_measured"] == 2
+    assert summary["n_pass"] == 1
+    assert summary["n_fail"] == 1
+    assert summary["n_indeterminate"] == 0
+    assert summary["pass_rate"] == 0.5
+    assert summary["human_verified"] is False
+    assert summary["recommendation_only"] is True
+    assert [r["status"] for r in summary["rows"]] == ["PASS", "FAIL"]
