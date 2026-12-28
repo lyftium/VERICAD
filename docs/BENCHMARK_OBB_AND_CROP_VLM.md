@@ -59,3 +59,26 @@ All three runs evaluated the exact same dataset manifest (`db6039ebdd0b30738089b
 1. **Default Tesseract drops critical symbols:** `0.0%` `±` recall, `15.4%` leading-decimal recall (e.g. `.750`), `Ø49.04 ±0.20 → 49.04 +0.20`, and empty outputs on `ref_bubble` crops (`LBL .43 REF → ""`).
 2. **Naive character-filtered logit masks break multi-byte UTF-8 glyphs:** TrOCR uses a byte-level BPE tokenizer that splits `Ø` into multiple byte tokens whose individual decoded strings are not `"Ø"`. Filtering vocabulary pieces strictly against `set("Ø0123456789.")` blocked `Ø` in v3 (`36.7%` `gdt_fcf` EM despite `0.0242` CER). Unioning encoded sub-token IDs restored `gdt_fcf` to `100.0%` EM in v4.
 3. **Synthetic saturation means real scans are the next gate:** Reaching `100.0%` on a 5-template synthetic benchmark indicates benchmark saturation, not production perfection. Deterministic datum/GD&T validation (`vericad_checks.gdt_fcf`), QIF 3.0 / AP242 semantic checks (`vericad_checks.qif_export`, `vericad_checks.ap242_pmi`), and human engineering review remain mandatory.
+
+---
+
+## Stage 2.6 — De-Saturated Hard Multi-Font Skewed/Crossed-Line Benchmark (Tesla T4)
+
+To break the 5-template saturation above, a second zero-leakage benchmark (`480` train / `80` val / `120` test, `manifest_sha256: 9a74c01e42ba7a6e96067056cf7ca04fbecfce8886502e0c72c744b862498e1a`, raw receipt: [`results/stage2_hard_ocr_t4.json`](../results/stage2_hard_ocr_t4.json)) adds **multiple fonts (DejaVu/Liberation sans & mono), ±4.5° skew, crossing dashed/solid leader lines, stronger downscale/blur, contrast drop, scan speckle noise, and 10 ASME Y14.5 GD&T templates** (`POS`, `PERP`, `FLAT`, `PARA`, `CONC`, `RUNOUT`, `PROF` with `(M)`/`(L)`).
+
+| Metric (`n = 120` held-out hard crops) | `tesseract-ocr (default eng)` | Fine-tuned `trocr-base-printed` (unconstrained) | Fine-tuned `trocr-base-printed` (+ byte-BPE FCF CFG) |
+|---|---:|---:|---:|
+| Overall Exact Match | `0.0417` (**4.2%**) | **`0.9583` (95.8%)** | `0.9417` (94.2%) |
+| Overall CER (lower is better) | `0.5795` | `0.0059` | **`0.0057`** |
+| `±` Symbol Recall | `0.0000` (0.0%) | **`1.0000` (100.0%)** | **`1.0000` (100.0%)** |
+| Leading-`.` Decimal Recall | `0.0000` (0.0%) | **`1.0000` (100.0%)** | **`1.0000` (100.0%)** |
+| Bubble `B→E` Confusion Rate | `0.0435` (4.4%) | **`0.0000`** | **`0.0000`** |
+| `dim_pm_dot` (`n = 40`) | `0.0000` EM · `0.3557` CER | `0.9250` EM · `0.0136` CER | **`0.9750` EM · `0.0021` CER** |
+| `gdt_fcf` (`n = 40`) | `0.0250` EM · `0.6922` CER | **`1.0000` EM · `0.0000` CER** | `0.9500` EM · `0.0075` CER |
+| `ref_bubble` (`n = 40`) | `0.1000` EM · `0.6907` CER | **`0.9500` EM · `0.0041` CER** | `0.9000` EM · `0.0074` CER |
+| Train time (6 epochs, T4) | — | `160.85 s` | `162.40 s` |
+| Median Latency / Crop | **`107.05 ms`** (CPU) | `180.81 ms` (T4) | `177.89 ms` (T4) |
+
+### What the Hard Errors Show
+- Default Tesseract collapses under skew + crossing leader lines (`4.2%` EM, `0%` `±` and leading-`.` recall, blank outputs on bubbles).
+- Fine-tuned TrOCR preserves `95.8%` EM (`0.0059` CER) unconstrained vs. `94.2%` EM (`0.0057` CER) with the byte-BPE FCF logit mask — **and** its real failure modes are subtle single-digit visual confusions (`176.72 → 178.72`, `100.30 → 160.30`, `195.43 → 105.43`, `.37 → .57`) plus two dropped datum letters (`| POS | Ø0.03 | A | B | C | → | POS | Ø0.03 | A | C |`). A valid syntax mask fixes *syntax*, not visual digit/datum omissions — keeping deterministic checks and human review essential.

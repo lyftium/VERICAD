@@ -1,0 +1,218 @@
+{
+  "schema": "vericad.stage2_hard_ocr_receipt.v1",
+  "cuda_available": true,
+  "cuda_name": "Tesla T4",
+  "synth_info": {
+    "split_counts": {
+      "train": 480,
+      "val": 80,
+      "test": 120
+    },
+    "zero_leakage": true,
+    "manifest_sha256": "9a74c01e42ba7a6e96067056cf7ca04fbecfce8886502e0c72c744b862498e1a"
+  },
+  "baseline_tesseract": {
+    "n": 120,
+    "exact_match": 0.0417,
+    "cer": 0.5795,
+    "pm_symbol_recall": 0.0,
+    "leading_dot_recall": 0.0,
+    "bubble_b_confusion_rate": 0.0435,
+    "median_latency_ms": 107.05,
+    "errors_sample": [
+      {
+        "category": "dim_pm_dot",
+        "gold": ".005 \u00b1.015",
+        "pred": "008 +015"
+      },
+      {
+        "category": "gdt_fcf",
+        "gold": "| PERP | 0.08 | A(M) |",
+        "pred": "| PERP | 8.08 | acm) |"
+      },
+      {
+        "category": "ref_bubble",
+        "gold": "LBL 158.44 REF",
+        "pred": ""
+      },
+      {
+        "category": "dim_pm_dot",
+        "gold": ".375 \u00b1.005",
+        "pred": "378. 2.008"
+      },
+      {
+        "category": "gdt_fcf",
+        "gold": "| PERP | 0.50 | A |",
+        "pred": "| PERP | 0.50}A}"
+      },
+      {
+        "category": "ref_bubble",
+        "gold": "WL 212.71 REF",
+        "pred": ""
+      },
+      {
+        "category": "dim_pm_dot",
+        "gold": ".625 \u00b1.005",
+        "pred": "625\u00b0 2-085 |"
+      },
+      {
+        "category": "gdt_fcf",
+        "gold": "| PERP | 0.05 | A |",
+        "pred": ""
+      },
+      {
+        "category": "ref_bubble",
+        "gold": "RBL 176.72 REF",
+        "pred": ""
+      },
+      {
+        "category": "dim_pm_dot",
+        "gold": ".062 \u00b1.030",
+        "pred": "062, #.038"
+      }
+    ],
+    "per_category": {
+      "dim_pm_dot": {
+        "n": 40,
+        "exact_match": 0.0,
+        "cer": 0.3557
+      },
+      "gdt_fcf": {
+        "n": 40,
+        "exact_match": 0.025,
+        "cer": 0.6922
+      },
+      "ref_bubble": {
+        "n": 40,
+        "exact_match": 0.1,
+        "cer": 0.6907
+      }
+    },
+    "available": true,
+    "model_id": "tesseract-ocr (default eng)"
+  },
+  "trocr_unconstrained": {
+    "n": 120,
+    "exact_match": 0.9583,
+    "cer": 0.0059,
+    "pm_symbol_recall": 1.0,
+    "leading_dot_recall": 1.0,
+    "bubble_b_confusion_rate": 0.0,
+    "median_latency_ms": 180.81,
+    "errors_sample": [
+      {
+        "category": "dim_pm_dot",
+        "gold": "\u00d8104.57 \u00b10.05",
+        "pred": "\u00d8104 \u00b10.57 \u00b10.05"
+      },
+      {
+        "category": "ref_bubble",
+        "gold": "STA .37 REF",
+        "pred": "STA .57 REF"
+      },
+      {
+        "category": "dim_pm_dot",
+        "gold": "\u00d872.83 \u00b10.02",
+        "pred": "\u00d872.93 \u00b10.02"
+      },
+      {
+        "category": "ref_bubble",
+        "gold": "RBL 195.43 REF",
+        "pred": "RBL 105.43 REF"
+      },
+      {
+        "category": "dim_pm_dot",
+        "gold": "\u00d8114.74 \u00b10.10",
+        "pred": "\u00d8114 \u00b10.10"
+      }
+    ],
+    "per_category": {
+      "dim_pm_dot": {
+        "n": 40,
+        "exact_match": 0.925,
+        "cer": 0.0136
+      },
+      "gdt_fcf": {
+        "n": 40,
+        "exact_match": 1.0,
+        "cer": 0.0
+      },
+      "ref_bubble": {
+        "n": 40,
+        "exact_match": 0.95,
+        "cer": 0.0041
+      }
+    },
+    "model_id": "microsoft/trocr-base-printed (hard unconstrained)",
+    "epochs": 6,
+    "train_seconds": 160.85
+  },
+  "trocr_byte_bpe_fcf_cfg": {
+    "n": 120,
+    "exact_match": 0.9417,
+    "cer": 0.0057,
+    "pm_symbol_recall": 1.0,
+    "leading_dot_recall": 1.0,
+    "bubble_b_confusion_rate": 0.0,
+    "median_latency_ms": 177.89,
+    "errors_sample": [
+      {
+        "category": "ref_bubble",
+        "gold": "RBL 176.72 REF",
+        "pred": "RBL 178.72 REF"
+      },
+      {
+        "category": "ref_bubble",
+        "gold": "WL 100.30 REF",
+        "pred": "WL 160.30 REF"
+      },
+      {
+        "category": "gdt_fcf",
+        "gold": "| POS | \u00d80.03 | A | B | C |",
+        "pred": "| POS | \u00d80.03 | A | C |"
+      },
+      {
+        "category": "ref_bubble",
+        "gold": "RBL 120.92 REF",
+        "pred": "RBL 126.92 REF"
+      },
+      {
+        "category": "ref_bubble",
+        "gold": "STA 86.38 REF",
+        "pred": "STA 88.38 REF"
+      },
+      {
+        "category": "dim_pm_dot",
+        "gold": "\u00d872.83 \u00b10.02",
+        "pred": "\u00d872.43 \u00b10.02"
+      },
+      {
+        "category": "gdt_fcf",
+        "gold": "| POS | \u00d80.08 | A(L) | B |",
+        "pred": "| POS | \u00d80.08 | A(L) |"
+      }
+    ],
+    "per_category": {
+      "dim_pm_dot": {
+        "n": 40,
+        "exact_match": 0.975,
+        "cer": 0.0021
+      },
+      "gdt_fcf": {
+        "n": 40,
+        "exact_match": 0.95,
+        "cer": 0.0075
+      },
+      "ref_bubble": {
+        "n": 40,
+        "exact_match": 0.9,
+        "cer": 0.0074
+      }
+    },
+    "model_id": "microsoft/trocr-base-printed (hard + byte-BPE FCF CFG)",
+    "epochs": 6,
+    "train_seconds": 162.4
+  },
+  "synthetic_only": true,
+  "note": "Hard synthetic benchmark (multi-font, +/-4.5 deg skew, crossing leader lines, low-DPI blur, speckle noise); still not a substitute for real scanned A0 drawings."
+}
