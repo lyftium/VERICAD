@@ -30,7 +30,7 @@ I built VERICAD to help engineers check complex assemblies before submitting a d
 |---|---|
 | Small text and symbols on dense drawings | Use PDF text and geometry where available, then object detection and OCR for image regions. |
 | A part appears in more than one view | Link callouts to the bill of materials (BOM). Check quantity and revision separately against CATIA V5 and SmarTeam exports. |
-| GD&T frames and 2D↔3D mismatches | Validate ASME Y14.5-2018 Feature Control Frame syntax and declared datums deterministically alongside unit-aware 2D-to-STEP tolerance reconciliation (`human_verified = false`, CAD never auto-edited). |
+| GD&T frames and 2D↔3D mismatches | Validate ASME Y14.5-2018 Feature Control Frame syntax and declared datums deterministically (`vericad_checks.gdt_fcf`), parse ISO 10303-242 STEP AP242 semantic PMI (`vericad_checks.ap242_pmi`), and reconcile unit-aware 2D-to-STEP tolerances (`human_verified = false`, CAD never auto-edited). |
 | Revision-to-revision AS9102 changes | Diff characteristic ledgers across revisions while preserving unchanged balloon IDs to scope a partial Form 3 scaffold (`PRE-PROD`, actuals null). |
 | A reviewer rejects a proposed location | Preserve the rejection as a hard negative and group pages by source document before splitting training data. |
 

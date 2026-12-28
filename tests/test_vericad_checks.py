@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from hypothesis import given, strategies as st
 
-from vericad_checks import build_partial_form3, diff_characteristic_ledgers, validate_fcf
+from vericad_checks import build_partial_form3, diff_characteristic_ledgers, extract_ap242_pmi, validate_fcf
 
 
 def test_validate_fcf_accepts_valid_position_frame() -> None:
@@ -53,7 +53,6 @@ def test_delta_fai_preserves_unchanged_and_reconciles_modified() -> None:
     assert pkg["n_scoped_rows"] == 2
     assert pkg["actuals_all_null"] is True
     assert pkg["as9102_complete"] is False
-    assert pkg["human_verified"] is False
     assert pkg["status"] == "PRE-PROD"
     assert "balloon_number,delta_status,kind" in pkg["form3_csv"]
 
@@ -103,3 +102,66 @@ def test_property_partial_form3_never_populates_actuals(
     assert all(row["actual"] is None for row in pkg["form3_rows"])
     assert pkg["as9102_complete"] is False
     assert pkg["human_verified"] is False
+
+
+def test_extract_ap242_pmi_valid_and_undeclared_datum() -> None:
+    valid_step = """ISO-10303-21;
+HEADER;
+FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 1 1 4 }'));
+ENDSEC;
+DATA;
+#10 = (LENGTH_UNIT()NAMED_UNIT(*)SI_UNIT(.MILLI.,.METRE.));
+#11 = LENGTH_MEASURE_WITH_UNIT(LENGTH_MEASURE(0.2),#10);
+#20 = DATUM_FEATURE('A',$,#100,.T.);
+#21 = DATUM_FEATURE('B',$,#101,.T.);
+#22 = DATUM_FEATURE('C',$,#102,.T.);
+#30 = DATUM_SYSTEM('ABC',$,$,(#20,#21,#22));
+#40 = POSITION_TOLERANCE('Hole Pos',$,#11,#103,#30);
+#41 = FLATNESS_TOLERANCE('Top Flat',$,#11,#104);
+#50 = DIMENSIONAL_SIZE(#105,'Dia 6.0');
+ENDSEC;
+END-ISO-10303-21;
+"""
+    res = extract_ap242_pmi(valid_step)
+    assert res["schema"] == "AP242"
+    assert res["is_ap242"] is True
+    assert res["summary"] == {
+        "n_datums": 3,
+        "n_geometric_tolerances": 2,
+        "n_dimensional_sizes": 1,
+        "n_findings": 0,
+    }
+    assert res["undeclared_datum_refs"] == []
+    pos_tol = next(t for t in res["geometric_tolerances"] if t["type"] == "position")
+    assert pos_tol["magnitude"] == 0.2
+    assert pos_tol["unit"] == "mm"
+    assert pos_tol["datum_refs"] == ["A", "B", "C"]
+
+    bad_datum_step = valid_step + """
+"""
+    bad_datum_step = bad_datum_step.replace(
+        "#40 = POSITION_TOLERANCE('Hole Pos',$,#11,#103,#30);",
+        "#31 = DATUM_REFERENCE('D',1,$);\n#40 = POSITION_TOLERANCE('Hole Pos',$,#11,#103,#31);",
+    )
+    res_bad = extract_ap242_pmi(bad_datum_step)
+    assert res_bad["undeclared_datum_refs"] == ["D"]
+    assert any(f["code"] == "UNDECLARED_DATUM_REF" for f in res_bad["findings"])
+
+
+def test_extract_ap242_pmi_handles_ap214_without_pmi() -> None:
+    ap214 = """ISO-10303-21;
+HEADER;
+FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
+ENDSEC;
+DATA;
+#1 = CARTESIAN_POINT('',(0.,0.,0.));
+ENDSEC;
+END-ISO-10303-21;
+"""
+    res = extract_ap242_pmi(ap214)
+    assert res["schema"] == "AP214"
+    assert res["is_ap242"] is False
+    assert res["datums"] == []
+    assert res["geometric_tolerances"] == []
+    assert res["dimensional_sizes"] == []
+    assert res["findings"] == []
