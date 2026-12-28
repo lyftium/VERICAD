@@ -86,9 +86,9 @@ def _parse_entities(step_text: str) -> dict[int, tuple[str, str]]:
 
 
 def _extract_label(raw_args: str) -> str:
-    strings = _STR_RE.findall(raw_args)
+    strings: list[str] = _STR_RE.findall(raw_args)
     for s in strings:
-        cleaned = s.strip()
+        cleaned = str(s).strip()
         if cleaned:
             return cleaned
     return ""
