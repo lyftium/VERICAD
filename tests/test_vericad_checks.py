@@ -5,7 +5,9 @@ from __future__ import annotations
 from hypothesis import given, strategies as st
 
 from vericad_checks import (
+    audit_dxf_text,
     build_partial_form3,
+    decode_dxf_gdt_string,
     deterministic_qpid,
     diff_characteristic_ledgers,
     export_ap242_to_qif3,
@@ -240,3 +242,32 @@ END-ISO-10303-21;
     assert summary["human_verified"] is False
     assert summary["recommendation_only"] is True
     assert [r["status"] for r in summary["rows"]] == ["PASS", "FAIL"]
+
+
+def test_audit_dxf_text_detects_dimfake_and_gdt_undeclared_datum() -> None:
+    assert decode_dxf_gdt_string(r"{\Fgdt;j}%%v{\Fgdt;n}0.2%%vA{\Fgdt;m}%%vB%%vC") == "| ⌖ | Ø0.2 | A(M) | B | C |"
+
+    sample_dxf = "\n".join(
+        [
+            "0", "SECTION", "2", "ENTITIES",
+            "0", "TEXT", "5", "T1", "8", "DATUMS", "1", "DATUM A",
+            "0", "TEXT", "5", "T2", "8", "DATUMS", "1", "DATUM B",
+            "0", "TEXT", "5", "T3", "8", "DATUMS", "1", "DATUM C",
+            "0", "DIMENSION", "5", "D1", "8", "DIMS", "42", "10.00", "1", "<>",
+            "0", "DIMENSION", "5", "D2", "8", "DIMS", "42", "25.00", "1", "24.50",
+            "0", "TOLERANCE", "5", "F1", "8", "GDT", "1", r"{\Fgdt;j}%%v{\Fgdt;n}0.2%%vA{\Fgdt;m}%%vB%%vC",
+            "0", "TOLERANCE", "5", "F2", "8", "GDT", "1", r"{\Fgdt;j}%%v{\Fgdt;n}0.15%%vA%%vD",
+            "0", "ENDSEC",
+            "0", "EOF",
+        ]
+    )
+    res = audit_dxf_text(sample_dxf)
+    assert res["declared_datums"] == ["A", "B", "C"]
+    assert res["summary"]["n_dimensions"] == 2
+    assert res["summary"]["n_tolerances"] == 2
+    assert res["summary"]["n_fake_dims"] == 1
+    assert res["summary"]["n_gdt_issues"] == 1
+    assert res["human_verified"] is False
+    assert res["recommendation_only"] is True
+    codes = {f["code"] for f in res["findings"]}
+    assert codes == {"DXF_FAKE_DIM", "DXF_GDT_ISSUE"}
