@@ -1,0 +1,254 @@
+{
+  "baselines": {
+    "deterministic_pdf": {
+      "available": true,
+      "challenge_rows": {
+        "extracted": 0,
+        "reference": 286
+      },
+      "runtime_sec": 2.09,
+      "splits": {
+        "test_unseen_layout": {
+          "balloon_id_exact": 1.0,
+          "balloon_id_f1": 1.0,
+          "bom_defect_exact_type_acc": 0.725,
+          "bom_defect_f1": 0.0,
+          "bom_defect_precision": 0.0,
+          "bom_defect_recall": 0.0,
+          "bom_exact": 0.0,
+          "bom_row_f1": 0.0,
+          "dim_tolerance_exact": 0.7375,
+          "dim_tolerance_f1": 0.7963,
+          "dwg_no_acc": 1.0,
+          "full_sheet_exact": 0.0,
+          "gdt_frame_exact": 1.0,
+          "gdt_frame_f1": 1.0,
+          "n_sheets": 80,
+          "revision_acc": 0.0,
+          "split": "test_unseen_layout",
+          "standard_acc": 1.0,
+          "title_block_exact": 0.0,
+          "unit_acc": 0.0,
+          "verifier_pass_rate": 0.0
+        },
+        "train": {
+          "balloon_id_exact": 1.0,
+          "balloon_id_f1": 1.0,
+          "bom_defect_exact_type_acc": 1.0,
+          "bom_defect_f1": 1.0,
+          "bom_defect_precision": 1.0,
+          "bom_defect_recall": 1.0,
+          "bom_exact": 1.0,
+          "bom_row_f1": 1.0,
+          "dim_tolerance_exact": 1.0,
+          "dim_tolerance_f1": 1.0,
+          "dwg_no_acc": 1.0,
+          "full_sheet_exact": 1.0,
+          "gdt_frame_exact": 1.0,
+          "gdt_frame_f1": 1.0,
+          "n_sheets": 160,
+          "revision_acc": 1.0,
+          "split": "train",
+          "standard_acc": 1.0,
+          "title_block_exact": 1.0,
+          "unit_acc": 1.0,
+          "verifier_pass_rate": 1.0
+        }
+      }
+    },
+    "layout_ocr": {
+      "available": true,
+      "challenge_rows": {
+        "extracted": 246,
+        "reference": 286
+      },
+      "runtime_sec": 120.62,
+      "splits": {
+        "test_unseen_layout": {
+          "balloon_id_exact": 0.0,
+          "balloon_id_f1": 0.0,
+          "bom_defect_exact_type_acc": 0.0625,
+          "bom_defect_f1": 0.0299,
+          "bom_defect_precision": 0.0163,
+          "bom_defect_recall": 0.1818,
+          "bom_exact": 0.7125,
+          "bom_row_f1": 0.8346,
+          "dim_tolerance_exact": 0.325,
+          "dim_tolerance_f1": 0.7803,
+          "dwg_no_acc": 1.0,
+          "full_sheet_exact": 0.0,
+          "gdt_frame_exact": 0.0,
+          "gdt_frame_f1": 0.0167,
+          "n_sheets": 80,
+          "revision_acc": 0.9375,
+          "split": "test_unseen_layout",
+          "standard_acc": 1.0,
+          "title_block_exact": 0.375,
+          "unit_acc": 0.375,
+          "verifier_pass_rate": 0.0
+        },
+        "train": {
+          "balloon_id_exact": 0.0,
+          "balloon_id_f1": 0.0,
+          "bom_defect_exact_type_acc": 0.0063,
+          "bom_defect_f1": 0.0858,
+          "bom_defect_precision": 0.0474,
+          "bom_defect_recall": 0.4561,
+          "bom_exact": 0.6813,
+          "bom_row_f1": 0.8818,
+          "dim_tolerance_exact": 0.2687,
+          "dim_tolerance_f1": 0.8245,
+          "dwg_no_acc": 1.0,
+          "full_sheet_exact": 0.0,
+          "gdt_frame_exact": 0.0,
+          "gdt_frame_f1": 0.0,
+          "n_sheets": 160,
+          "revision_acc": 0.9563,
+          "split": "train",
+          "standard_acc": 1.0,
+          "title_block_exact": 0.9563,
+          "unit_acc": 1.0,
+          "verifier_pass_rate": 0.0
+        }
+      }
+    },
+    "layout_pdf": {
+      "available": true,
+      "challenge_rows": {
+        "extracted": 286,
+        "reference": 286
+      },
+      "runtime_sec": 1.58,
+      "splits": {
+        "test_unseen_layout": {
+          "balloon_id_exact": 1.0,
+          "balloon_id_f1": 1.0,
+          "bom_defect_exact_type_acc": 1.0,
+          "bom_defect_f1": 1.0,
+          "bom_defect_precision": 1.0,
+          "bom_defect_recall": 1.0,
+          "bom_exact": 1.0,
+          "bom_row_f1": 1.0,
+          "dim_tolerance_exact": 1.0,
+          "dim_tolerance_f1": 1.0,
+          "dwg_no_acc": 1.0,
+          "full_sheet_exact": 1.0,
+          "gdt_frame_exact": 1.0,
+          "gdt_frame_f1": 1.0,
+          "n_sheets": 80,
+          "revision_acc": 1.0,
+          "split": "test_unseen_layout",
+          "standard_acc": 1.0,
+          "title_block_exact": 1.0,
+          "unit_acc": 1.0,
+          "verifier_pass_rate": 1.0
+        },
+        "train": {
+          "balloon_id_exact": 1.0,
+          "balloon_id_f1": 1.0,
+          "bom_defect_exact_type_acc": 1.0,
+          "bom_defect_f1": 1.0,
+          "bom_defect_precision": 1.0,
+          "bom_defect_recall": 1.0,
+          "bom_exact": 1.0,
+          "bom_row_f1": 1.0,
+          "dim_tolerance_exact": 1.0,
+          "dim_tolerance_f1": 1.0,
+          "dwg_no_acc": 1.0,
+          "full_sheet_exact": 1.0,
+          "gdt_frame_exact": 1.0,
+          "gdt_frame_f1": 1.0,
+          "n_sheets": 160,
+          "revision_acc": 1.0,
+          "split": "train",
+          "standard_acc": 1.0,
+          "title_block_exact": 1.0,
+          "unit_acc": 1.0,
+          "verifier_pass_rate": 1.0
+        }
+      }
+    },
+    "ocr_tesseract": {
+      "available": true,
+      "challenge_rows": {
+        "extracted": 0,
+        "reference": 286
+      },
+      "runtime_sec": 107.26,
+      "splits": {
+        "test_unseen_layout": {
+          "balloon_id_exact": 0.0,
+          "balloon_id_f1": 0.0,
+          "bom_defect_exact_type_acc": 0.725,
+          "bom_defect_f1": 0.0,
+          "bom_defect_precision": 0.0,
+          "bom_defect_recall": 0.0,
+          "bom_exact": 0.0,
+          "bom_row_f1": 0.0,
+          "dim_tolerance_exact": 0.325,
+          "dim_tolerance_f1": 0.7213,
+          "dwg_no_acc": 1.0,
+          "full_sheet_exact": 0.0,
+          "gdt_frame_exact": 0.0,
+          "gdt_frame_f1": 0.0167,
+          "n_sheets": 80,
+          "revision_acc": 0.0,
+          "split": "test_unseen_layout",
+          "standard_acc": 1.0,
+          "title_block_exact": 0.0,
+          "unit_acc": 0.0,
+          "verifier_pass_rate": 0.0
+        },
+        "train": {
+          "balloon_id_exact": 0.0,
+          "balloon_id_f1": 0.0,
+          "bom_defect_exact_type_acc": 0.0375,
+          "bom_defect_f1": 0.0921,
+          "bom_defect_precision": 0.0517,
+          "bom_defect_recall": 0.4211,
+          "bom_exact": 0.325,
+          "bom_row_f1": 0.7728,
+          "dim_tolerance_exact": 0.2687,
+          "dim_tolerance_f1": 0.8245,
+          "dwg_no_acc": 1.0,
+          "full_sheet_exact": 0.0,
+          "gdt_frame_exact": 0.0,
+          "gdt_frame_f1": 0.0,
+          "n_sheets": 160,
+          "revision_acc": 0.9563,
+          "split": "train",
+          "standard_acc": 1.0,
+          "title_block_exact": 0.9563,
+          "unit_acc": 1.0,
+          "verifier_pass_rate": 0.0
+        }
+      }
+    }
+  },
+  "metadata": {
+    "anonymous_inputs": true,
+    "dataset": "synthetic-cad-drawing-structure-v1",
+    "fonts": {
+      "bold": "DejaVuSans-Bold.ttf b184b89e3c1075f22f6b71575b6fc20d4972b3cfd3b23322ca6fd596dcaef167",
+      "regular": "DejaVuSans.ttf 3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22"
+    },
+    "hardware": "arm (10 vCPU, CPU-only)",
+    "n_defective_sheets": 79,
+    "n_sheets": 240,
+    "n_test_unseen": 80,
+    "n_train": 160,
+    "runtime_sec": 242.94,
+    "scoring": "v2-balloon-id-multiset",
+    "seed": 20261225,
+    "test_unseen_layouts": [
+      "L5_left_bom_grid",
+      "L6_rotated_detail_block"
+    ],
+    "train_layouts": [
+      "L1_ansi_bottom_right",
+      "L2_iso_bottom_strip",
+      "L3_split_two_col",
+      "L4_compact_header_tb"
+    ]
+  }
+}

@@ -11,7 +11,10 @@ import argparse
 import json
 import os
 import platform
+import shutil
+import tempfile
 import time
+from dataclasses import replace
 from pathlib import Path
 
 from vericad_bench.baselines import (
@@ -19,10 +22,24 @@ from vericad_bench.baselines import (
     DeterministicPdfBaseline,
     TesseractOcrBaseline,
 )
-from vericad_bench.generator import generate_dataset
+from vericad_bench.baselines.layout_pdf import LayoutOcrBaseline, LayoutPdfBaseline
+from vericad_bench.generator import font_receipt, generate_dataset
 from vericad_bench.layouts import TEST_UNSEEN_LAYOUTS, TRAIN_LAYOUTS
-from vericad_bench.schema import DrawingRecord, ManifestEntry
+from vericad_bench.schema import DrawingRecord, ManifestEntry, PredictorInput
 from vericad_bench.scorer import SplitMetrics, score_split
+
+
+def _predict_blind(pred: BaselinePredictor, e: ManifestEntry) -> DrawingRecord:
+    # Sheet IDs, source filenames and layout names can disclose answers.
+    # Only the runner restores the join key after the predictor returns.
+    with tempfile.TemporaryDirectory() as tmp:
+        pdf, png = Path(tmp) / "sheet.pdf", Path(tmp) / "sheet.png"
+        shutil.copyfile(e.pdf_path, pdf)
+        shutil.copyfile(e.png_path, png)
+        anonymous = PredictorInput(sheet_id="", drawing_number="", layout_family="",
+                                   split="", pdf_path=str(pdf), png_path=str(png))
+        output = pred.predict(anonymous)
+    return replace(output, sheet_id=e.sheet_id, layout_family=e.layout_family, split=e.split)
 
 
 def _hardware_label() -> str:
@@ -43,6 +60,9 @@ def _build_baselines(names: list[str]) -> list[BaselinePredictor]:
     registry: dict[str, BaselinePredictor] = {
         "deterministic": DeterministicPdfBaseline(),
         "deterministic_pdf": DeterministicPdfBaseline(),
+        "layout": LayoutPdfBaseline(),
+        "layout_ocr": LayoutOcrBaseline(),
+        "layout_pdf": LayoutPdfBaseline(),
         "ocr": TesseractOcrBaseline(),
         "ocr_tesseract": TesseractOcrBaseline(),
     }
@@ -54,7 +74,7 @@ def _build_baselines(names: list[str]) -> list[BaselinePredictor]:
             continue
         if key not in registry:
             raise ValueError(
-                f"Unknown baseline {raw!r}. Valid choices: deterministic, ocr"
+                f"Unknown baseline {raw!r}. Choices: deterministic, layout, ocr, layout_ocr"
             )
         predictor = registry[key]
         if predictor.name not in seen:
@@ -80,16 +100,21 @@ def render_markdown_summary(summary: dict[str, object]) -> str:
         f"(train={meta['n_train']}, test_unseen_layout={meta['n_test_unseen']})",
         f"- **Seed:** {meta['seed']}",
         f"- **Train layout families (4):** {', '.join(TRAIN_LAYOUTS)}",
-        f"- **Unseen test layout families (2):** {', '.join(TEST_UNSEEN_LAYOUTS)}",
+        f"- **Challenge layout families (2):** {', '.join(TEST_UNSEEN_LAYOUTS)}",
+        f"- **Fonts:** {meta.get('fonts', 'unrecorded')}",
         f"- **Hardware:** {meta['hardware']}",
         f"- **Total runtime:** {meta['runtime_sec']} s",
+        "",
+        "Scoring v2 includes balloon IDs with multiplicity, without location matching.",
+        "L5 and L6 are regression cases for layout_pdf. The historical split name is retained.",
         "",
         "## Reproduced CPU Benchmark Table",
         "",
         "| Baseline | Split | n | Dwg# | Rev | Unit | Std | TB Exact | "
-        "BOM F1 | BOM Defect F1 | Dim Tol F1 | GD&T F1 | Full Exact | Verifier Pass |",
+        "BOM F1 | Balloon ID F1 | BOM Defect F1 | Dim Tol F1 | GD&T F1 | "
+        "Full Exact | Verifier Pass |",
         "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | "
-        "---: | ---: | ---: | ---: | ---: | ---: |",
+        "---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     baselines = summary["baselines"]
     if isinstance(baselines, dict):
@@ -99,7 +124,7 @@ def render_markdown_summary(summary: dict[str, object]) -> str:
             if not bdata.get("available", False):
                 lines.append(
                     f"| {bname} | *unavailable* | - | - | - | - | - | - | "
-                    "- | - | - | - | - | - |"
+                    "- | - | - | - | - | - | - |"
                 )
                 continue
             splits = bdata.get("splits", {})
@@ -117,6 +142,7 @@ def render_markdown_summary(summary: dict[str, object]) -> str:
                     f"{_pct(float(m['standard_acc']))} | "
                     f"{_pct(float(m['title_block_exact']))} | "
                     f"{_pct(float(m['bom_row_f1']))} | "
+                    f"{_pct(float(m['balloon_id_f1']))} | "
                     f"{_pct(float(m['bom_defect_f1']))} | "
                     f"{_pct(float(m['dim_tolerance_f1']))} | "
                     f"{_pct(float(m['gdt_frame_f1']))} | "
@@ -165,13 +191,17 @@ def run_benchmark(
             }
             continue
         bt0 = time.perf_counter()
-        train_preds = [pred.predict(e.to_predictor_input()) for e in train_entries]
-        test_preds = [pred.predict(e.to_predictor_input()) for e in test_entries]
+        train_preds = [_predict_blind(pred, e) for e in train_entries]
+        test_preds = [_predict_blind(pred, e) for e in test_entries]
         b_elapsed = round(time.perf_counter() - bt0, 2)
 
         m_train: SplitMetrics = score_split("train", train_gt, train_preds)
         m_test: SplitMetrics = score_split("test_unseen_layout", test_gt, test_preds)
         baseline_results[pred.name] = {
+            "challenge_rows": {
+                "reference": sum(len(r.bom_rows) for r in test_gt),
+                "extracted": sum(len(r.bom_rows) for r in test_preds),
+            },
             "available": True,
             "runtime_sec": b_elapsed,
             "splits": {
@@ -184,6 +214,9 @@ def run_benchmark(
     summary: dict[str, object] = {
         "metadata": {
             "dataset": "synthetic-cad-drawing-structure-v1",
+            "fonts": font_receipt(),
+            "anonymous_inputs": True,
+            "scoring": "v2-balloon-id-multiset",
             "n_sheets": len(entries),
             "n_train": len(train_entries),
             "n_test_unseen": len(test_entries),
@@ -234,7 +267,7 @@ def main(argv: list[str] | None = None) -> int:
         "--baselines",
         type=str,
         default="deterministic,ocr",
-        help="Comma-separated baselines to run: deterministic,ocr (default: deterministic,ocr).",
+        help="Choices: deterministic,layout,ocr,layout_ocr (default: deterministic,ocr).",
     )
     parser.add_argument(
         "--smoke",

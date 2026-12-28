@@ -69,6 +69,8 @@ class SplitMetrics:
     standard_acc: float
     title_block_exact: float
     # Task 1: Structured elements
+    balloon_id_f1: float
+    balloon_id_exact: float
     bom_row_f1: float
     bom_exact: float
     full_sheet_exact: float
@@ -105,6 +107,8 @@ def score_split(
             unit_acc=0.0,
             standard_acc=0.0,
             title_block_exact=0.0,
+            balloon_id_f1=0.0,
+            balloon_id_exact=0.0,
             bom_row_f1=0.0,
             bom_exact=0.0,
             full_sheet_exact=0.0,
@@ -126,6 +130,8 @@ def score_split(
     unit_ok = 0
     std_ok = 0
     tb_exact = 0
+    balloon_f1_sum = 0.0
+    balloon_ex = 0
     bom_f1_sum = 0.0
     bom_ex = 0
     dim_f1_sum = 0.0
@@ -191,7 +197,13 @@ def score_split(
         m_def = gt_def_set == pr_def_set
         def_exact_type += int(m_def)
 
-        if m_tb and b_exact and d_exact and g_exact and m_def:
+        # Keep repeated item IDs. A parts-list row can have several callouts.
+        id_f1, id_exact = _multiset_f1(
+            [b.item_no for b in gt.balloons], [b.item_no for b in pred.balloons]
+        )
+        balloon_f1_sum += id_f1
+        balloon_ex += int(id_exact)
+        if m_tb and b_exact and d_exact and g_exact and m_def and id_exact:
             full_ex += 1
 
         if verify_drawing(pred).passed:
@@ -216,6 +228,8 @@ def score_split(
         unit_acc=round(unit_ok / n, 4),
         standard_acc=round(std_ok / n, 4),
         title_block_exact=round(tb_exact / n, 4),
+        balloon_id_f1=round(balloon_f1_sum / n, 4),
+        balloon_id_exact=round(balloon_ex / n, 4),
         bom_row_f1=round(bom_f1_sum / n, 4),
         bom_exact=round(bom_ex / n, 4),
         full_sheet_exact=round(full_ex / n, 4),

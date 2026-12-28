@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
+import os
 import random
 from pathlib import Path
 
@@ -63,13 +65,32 @@ _FONT_BOLD_CANDIDATES: tuple[str, ...] = (
 )
 
 
+def _font_path(bold: bool) -> Path | None:
+    directory = os.getenv("VERICAD_BENCH_FONT_DIR")
+    if directory:
+        path = Path(directory) / ("DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf")
+        if not path.is_file():
+            raise FileNotFoundError(f"Missing benchmark font: {path.name}")
+        return path
+    candidates = _FONT_BOLD_CANDIDATES if bold else _FONT_REGULAR_CANDIDATES
+    return next((Path(p) for p in candidates if Path(p).is_file()), None)
+
+
+def font_receipt() -> dict[str, str]:
+    receipt = {}
+    for key, bold in (("regular", False), ("bold", True)):
+        path = _font_path(bold)
+        receipt[key] = (f"{path.name} {hashlib.sha256(path.read_bytes()).hexdigest()}"
+                        if path else "Pillow default (uncontrolled)")
+    return receipt
+
+
 def _load_font(
     size: int, bold: bool = False
 ) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
-    candidates = _FONT_BOLD_CANDIDATES if bold else _FONT_REGULAR_CANDIDATES
-    for path in candidates:
-        if Path(path).exists():
-            return ImageFont.truetype(path, size=size)
+    path = _font_path(bold)
+    if path:
+        return ImageFont.truetype(str(path), size=size)
     return ImageFont.load_default()
 
 

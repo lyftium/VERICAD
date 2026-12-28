@@ -4,7 +4,9 @@
 
 # VERICAD | Aerospace CAD & drawing studio
 
-**Turn engineering drawings, BOMs, and STEP assemblies into release-ready checks, CATIA V5 `.CATScript` macros, and AS9102 Form 3 packages — 100% locally.**
+I built VERICAD to help engineers trace a part from a drawing to its parts list and STEP geometry. The local workbench prepares CATIA V5 macros and draft AS9102 inspection records for human review.
+
+**What if the columns move?** My first reader missed all 286 parts-list rows on two synthetic layouts. [See the fix, the OCR comparison and the remaining balloon errors](docs/reading-reordered-columns.md).
 
 **[Launch the live browser CAD studio](https://lyftium.github.io/demos/vericad/index.html)** · [Explore VERICAD](https://lyftium.github.io/vericad.html) · [Tesla T4 OBB + TrOCR Benchmark](docs/BENCHMARK_OBB_AND_CROP_VLM.md) · [Run the dataset compiler](#open-source-compiler) · [Architecture](docs/CAD_AI_ARCHITECTURE.md) · [Website](https://lyftium.github.io)
 
@@ -155,7 +157,7 @@ CI on this repository checks the compiler contract:
 
 ## Drawing-to-structure benchmark (`vericad_bench`)
 
-A 100% synthetic, CPU-runnable benchmark with a deterministic verifier (`>=200` sheets, 4 train layout families + 2 unseen test layout families, deterministic PDF and Tesseract OCR baselines). See [`bench/drawing_structure/README.md`](bench/drawing_structure/README.md) and [`results/drawing_structure_summary.md`](results/drawing_structure_summary.md) for the full 240-sheet table (`seed=20261225`, CPU-only).
+The [updated comparison](results/layout_comparison.md) adds two header-aware readers and scores repeated balloon IDs. The original CPU benchmark is synthetic with a deterministic verifier (`>=200` sheets, 4 train layout families + 2 unseen test layout families, deterministic PDF and Tesseract OCR baselines). See [`bench/drawing_structure/README.md`](bench/drawing_structure/README.md) and [`results/drawing_structure_summary.md`](results/drawing_structure_summary.md) for the full 240-sheet table (`seed=20261225`, CPU-only).
 
 ```bash
 pip install -e ".[bench]"
