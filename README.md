@@ -6,7 +6,7 @@
 
 **Turn engineering drawings, BOMs, and STEP assemblies into release-ready checks, CATIA V5 `.CATScript` macros, and AS9102 Form 3 packages — 100% locally.**
 
-**[Launch the live browser CAD studio](https://lyftium.github.io/demos/vericad/index.html)** · [Explore VERICAD](https://lyftium.github.io/vericad.html) · [Run the dataset compiler](#open-source-compiler) · [Architecture](docs/CAD_AI_ARCHITECTURE.md) · [Website](https://lyftium.github.io)
+**[Launch the live browser CAD studio](https://lyftium.github.io/demos/vericad/index.html)** · [Explore VERICAD](https://lyftium.github.io/vericad.html) · [Tesla T4 OBB + TrOCR Benchmark](docs/BENCHMARK_OBB_AND_CROP_VLM.md) · [Run the dataset compiler](#open-source-compiler) · [Architecture](docs/CAD_AI_ARCHITECTURE.md) · [Website](https://lyftium.github.io)
 
 [![Unified Aero ML GD&T review and CATIA V5 Drafter Assistant in VERICAD Dark Precision Mode](docs/screenshots/08-aero-ml-catia.png)](https://lyftium.github.io/vericad.html#aero-ml)
 

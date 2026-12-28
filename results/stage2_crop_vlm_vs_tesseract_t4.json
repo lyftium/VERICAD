@@ -1,0 +1,73 @@
+{
+  "schema": "vericad.stage2_crop_eval_receipt.v1",
+  "cuda_available": true,
+  "cuda_name": "Tesla T4",
+  "synth_info": {
+    "split_counts": {
+      "train": 360,
+      "val": 60,
+      "test": 90
+    },
+    "zero_leakage": true,
+    "manifest_sha256": "db6039ebdd0b30738089bcd8f6c8d19523891a3a4f2c887cfd412b43567903d1"
+  },
+  "baseline_tesseract": {
+    "n": 90,
+    "exact_match": 0.2,
+    "cer": 0.2676,
+    "pm_symbol_recall": 0.0,
+    "leading_dot_recall": 0.1538,
+    "bubble_b_confusion_rate": 0.0,
+    "median_latency_ms": 108.86,
+    "per_category": {
+      "dim_pm_dot": {
+        "n": 30,
+        "exact_match": 0.0,
+        "cer": 0.1788
+      },
+      "gdt_fcf": {
+        "n": 30,
+        "exact_match": 0.1,
+        "cer": 0.2475
+      },
+      "ref_bubble": {
+        "n": 30,
+        "exact_match": 0.5,
+        "cer": 0.3766
+      }
+    },
+    "available": true,
+    "model_id": "tesseract-ocr (default eng)"
+  },
+  "finetuned_model": {
+    "n": 90,
+    "exact_match": 0.8333,
+    "cer": 0.0823,
+    "pm_symbol_recall": 1.0,
+    "leading_dot_recall": 1.0,
+    "bubble_b_confusion_rate": 0.0,
+    "median_latency_ms": 200.23,
+    "per_category": {
+      "dim_pm_dot": {
+        "n": 30,
+        "exact_match": 0.9333,
+        "cer": 0.023
+      },
+      "gdt_fcf": {
+        "n": 30,
+        "exact_match": 0.5667,
+        "cer": 0.2238
+      },
+      "ref_bubble": {
+        "n": 30,
+        "exact_match": 1.0,
+        "cer": 0.0
+      }
+    },
+    "model_id": "microsoft/trocr-base-printed",
+    "epochs": 6,
+    "train_seconds": 112.25
+  },
+  "synthetic_only": true,
+  "note": "Evaluated on degraded synthetic low-DPI crops only; real scanned A0 drawings require real annotated hard negatives."
+}
